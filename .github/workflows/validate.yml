@@ -26,3 +26,4 @@ jobs:
           node --check engine/web3d/glb-rig-loader.js
           node --check engine/web3d/pbr-weathering.js
           node --check engine/web3d/optical-vfx.js
+          node --check engine/web3d/dive-login.js

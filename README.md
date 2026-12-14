@@ -133,6 +133,7 @@ the-seed/
 │   └── guilds/README.md                      # 四類公會原型、陣營聲望與倉庫審計
 │
 ├── engine/web3d/                             # 瀏覽器即時 3D 執行時模組（MIT）
+│   ├── dive-login.js                         # 零依賴全感官帳號登入＋五感校準＋彩虹光環潛行過場
 │   ├── glb-rig-loader.js                     # 自動人形骨骼綁定與武器掛點載入器
 │   ├── pbr-weathering.js                     # 世界空間反重複 PBR 風化與接觸陰影 Shader
 │   └── optical-vfx.js                        # 劍技光軌、彈反火星與多邊形消散特效
