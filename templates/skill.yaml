@@ -1,0 +1,34 @@
+# The Seed — Universal Action Skill Template
+# Reference: systems/skills/README.md & systems/combat/README.md
+
+skill_id: "skill-horizon-arc"
+name: "地平弧斬"
+en_name: "Horizon Arc"
+weapon_category: "one_handed_sword"
+damage_type: "slash" # slash | thrust | blunt | elemental
+required_proficiency: 120 # 0 - 1000
+
+combat_stats:
+  hit_count: 2
+  damage_multiplier: 1.85
+  stagger_power: 42
+  stamina_cost: 24
+  cooldown_ms: 4500
+
+frame_data:
+  pre_motion_ms: 280
+  active_ms: 460
+  hit_stop_ms: 55
+  post_motion_delay_ms: 480
+  dash_distance_m: 3.4
+
+vfx_and_audio:
+  trail_color_hex: "#3FE0FF"
+  emissive_intensity: 2.2
+  spark_on_parry: true
+  sfx_cue: "sfx/blade_arc_resonant.ogg"
+
+nexus_mapping:
+  # Used by scripts/nexus_convert.py when migrating avatar across worlds
+  universal_archetype: "light_melee_combo"
+  transfer_weight: 0.90

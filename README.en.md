@@ -1,34 +1,121 @@
-# 🌱 The Seed — Open-Source Virtual World Engine & Cross-World Portability Protocol
+# 🌱 The Seed — Open-Source Virtual World Kernel
 
-> **"Release the seed into the open — so anyone, anywhere can grow their own sky and connect worlds without corporate gatekeepers."**
+<p align="center">
+  <a href="./README.md">繁體中文</a> |
+  <strong>English</strong> |
+  <a href="./README.ja.md">🇯🇵 日本語</a>
+  &nbsp;·&nbsp;
+  <a href="./ARCHITECTURE.md">📐 Architecture</a>
+  &nbsp;·&nbsp;
+  <a href="./ROADMAP.md">🗺️ Open Roadmap</a>
+  &nbsp;·&nbsp;
+  <a href="./systems/CORE_MECHANICS_SPEC.md">⚙️ Core Mechanics</a>
+  &nbsp;·&nbsp;
+  <a href="./nexus/NEXUS_PROTOCOL.md">🌐 Seed Nexus</a>
+  &nbsp;·&nbsp;
+  <a href="./docs/REWARDS.md">🏅 Architect Passports</a>
+  &nbsp;·&nbsp;
+  <a href="./ECOSYSTEM.md">🌍 Ecosystem</a>
+</p>
 
-[繁體中文](./README.md) | **English** | [🇯🇵 日本語](./README.ja.md) | [🧠 Autonomous Kernel](./kernel/KERNEL_SPEC.md) | [🔀 Seed Nexus Protocol](./nexus/NEXUS_PROTOCOL.md) | [⚖️ Governance](./GOVERNANCE.md) | [🌍 Ecosystem](./ECOSYSTEM.md)
+<p align="center">
+  <img src="https://img.shields.io/badge/License-MIT%20%2F%20CC%20BY--SA%204.0-2EE6A6?style=for-the-badge" alt="Dual License" />
+  <img src="https://img.shields.io/badge/IP%20Firewall-100%25%20Trademark--Free-F5C451?style=for-the-badge" alt="100% Trademark-Free" />
+  <img src="https://img.shields.io/badge/Runtime-Web3D%20PBR%20%2F%20Seed%20Nexus%20v1.0-3FE0FF?style=for-the-badge" alt="Web3D PBR & Seed Nexus" />
+  <img src="https://img.shields.io/badge/Governance-Open%20RFC%20%26%20Community%20Roadmap-A76BFF?style=for-the-badge" alt="Open RFC Governance" />
+</p>
+
+> *"A free, open-source virtual world seed — empowering anyone to plant their own multi-tier citadel, seamless fantasy continent, or sci-fi frontier while letting player avatars travel across connected worlds."*
 
 ---
 
-## 🌱 What is The Seed?
+## 🧭 Vision: Why `The Seed` Exists
 
-**The Seed** is a compact, self-contained, **100% trademark-free open-source virtual world core** (`MIT` for engine code / `CC BY-SA 4.0` for world templates).
+Ambitious virtual world projects usually stall for one of two reasons: every team reinvents core RPG mechanics and 3D runtime tooling from scratch, or engine code gets tangled with specific third-party IP.
 
-It strictly decouples the **reusable virtual-world engine** from **community world packs**:
-- Fork `the-seed` (or add `world-pack.yaml` to a new repo) to launch a 100-floor vertical tower, high-fantasy archipelago, ballistic frontier, or sci-fi orbital ring in minutes.
-- Every Seed-compatible world speaks the same **5-Sense Physical Environment Bus**, **Action Combat Frame Schema**, and **The Seed Nexus Cross-World Character Conversion Protocol**.
+**`The Seed`** enforces a clean **Core Engine × Independent World-Pack** separation:
 
-## ⚙️ Core Architecture
+1. **100% Trademark-Free Core**: Zero third-party trademarks or copyrighted lore inside this repository — only clean open specifications, mathematical combat & progression baselines, cross-world conversion protocols, Web3D PBR runtime modules, and 10 starter templates.
+2. **Fork & Plant in 5 Minutes**: Drop a `world-pack.yaml` manifest into any standalone repo to launch a 100-zone tower RPG, open-world fantasy realm, sci-fi arena, or social hub.
+3. **Connected Worlds via Seed Nexus**: Any two worlds adhering to the `Seed Nexus` protocol can convert player levels, skill proficiencies, and cross-world reputation cleanly via open JSON schemas.
 
-- **🧠 Autonomous World Kernel (`kernel/`)**: 5-sense physical environment bus (`sensory-bus.schema.yaml`), anti-farm dynamic ecology, regional scarcity economy, and telegraphed action frame-data (`combat-physics.schema.yaml`).
-- **🔀 The Seed Nexus (`nexus/` + `scripts/nexus_convert.py`)**: Lossless cross-world avatar migration — translates `0–1000` skill proficiencies cleanly across melee, fantasy, and ballistic rulesets while vaulting world-exclusive items & local currency to protect economies, signed with deterministic SHA-256 checksums.
-- **🎮 Browser Web3D Runtime (`engine/web3d/`)**: Battle-tested Three.js ES modules — `glb-rig-loader.js` (Meshopt + GPU 9-bone procedural auto-skinning), `pbr-weathering.js` (zero-lag world-space anti-tiling & contact AO), and `optical-vfx.js` (polygon shatter & dynamic diamond cursor).
-- **⚖️ Open Co-Creation Governance (`GOVERNANCE.md`)**: Fair-Relay 3:1 wave release, 4-tier lore edit policy, and transparent AI-human curation standards.
+---
 
-## 🚀 Quickstart (30 Seconds)
+## 🧩 Seven Core Modules & Division of Labor
+
+| Module | Directory / Entrypoint | Scope | Ideal Contributors |
+| :--- | :--- | :--- | :--- |
+| **1. Autonomous World Kernel** | [`kernel/`](./kernel/) · [`systems/kernel/`](./systems/kernel/README.md) | Dual-process ecology balancing, sensory safety bus (zero-pain cap, accessibility, instant logout), safe zones | Systems & backend architects |
+| **2. Seed Nexus Protocol** | [`nexus/`](./nexus/) · [`scripts/nexus_convert.py`](./scripts/nexus_convert.py) | Cross-world avatar conversion schema, proficiency weight mapping, genre-safe inventory vaulting CLI | Protocol & Python/Rust engineers |
+| **3. Universal RPG Systems** | [`systems/`](./systems/) · [`progression-curve.yaml`](./systems/progression-curve.yaml) | Lv.1–100 curves, telegraphed action combat frames, Just Parry, Switch/Relay, multi-bar bosses, guilds | Game designers & combat programmers |
+| **4. Web3D PBR Runtime** | [`engine/web3d/`](./engine/web3d/) | Humanoid auto-rig loader, world-space PBR weathering shader, blade trails & digital dissolution VFX | Three.js / WebGPU / GLSL engineers |
+| **5. 10 Plug-and-Play Templates** | [`templates/`](./templates/) | `world-pack`, zone, environment, boss, skill, item, quest, NPC persona, guild, and spatial audio specs | Worldbuilders & technical writers |
+| **6. Validation & Honor Tooling** | [`scripts/`](./scripts/) · [`.github/workflows/`](./.github/workflows/validate.yml) | Schema/world-pack validator, unit tests, automated SVG Architect Passport generator | DevOps & tooling contributors |
+| **7. Open Governance & Ecosystem** | [`GOVERNANCE.md`](./GOVERNANCE.md) · [`rfcs/`](./rfcs/) · [`ECOSYSTEM.md`](./ECOSYSTEM.md) | Open RFC review, community-editable roadmap, certified external World-Pack registry | Maintainers & World-Pack Founders |
+
+---
+
+## 📚 Core Engineering & Design Bibles
+
+| Document | Purpose |
+| :--- | :--- |
+| **[`ARCHITECTURE.md`](./ARCHITECTURE.md)** | 4-layer Engine vs. World-Pack boundary, strict `1 unit = 1 meter` scale, and IP firewall rules |
+| **[`kernel/KERNEL_SPEC.md`](./kernel/KERNEL_SPEC.md)** | Autonomous dual-process world management, anti-farm fatigue, and sensory safety invariants |
+| **[`nexus/NEXUS_PROTOCOL.md`](./nexus/NEXUS_PROTOCOL.md)** | Cross-world character conversion specification & proficiency mapping rules |
+| **[`systems/CORE_MECHANICS_SPEC.md`](./systems/CORE_MECHANICS_SPEC.md)** | Formulas for EXP/HP/DEF, telegraphed combat frames, Just Parry, Switch, and 5-tier NPC taxonomy |
+| **[`ROADMAP.md`](./ROADMAP.md)** | 4-phase open evolution roadmap (**open for community PR edits!**) |
+| **[`AI_COLLABORATION.md`](./AI_COLLABORATION.md)** | Human-curated quality bar and 4 strict anti-slop red lines |
+
+---
+
+## 🏅 Contributor Recognition & Live SVG Passports
+
+Every merged core PR or certified external World-Pack earns a permanent inscription in **[`ARCHITECTS_OF_THE_SEED.md`](./ARCHITECTS_OF_THE_SEED.md)** and an auto-generated embeddable **Seed Nexus Architect Passport SVG** (`GENESIS`, `KERNEL_MASTER`, `WORLD_FOUNDER`, `SEED_BUILDER` — see [`docs/REWARDS.md`](./docs/REWARDS.md)):
+
+<p align="center">
+  <a href="./ARCHITECTS_OF_THE_SEED.md">
+    <img src="./docs/cards/waterdolphinkiller.svg" alt="Seed Nexus Architect Passport Card" width="620" />
+  </a>
+</p>
+
+---
+
+## ⚡ 5-Minute Quickstart
 
 ```bash
 git clone https://github.com/waterdolphinkiller/the-seed.git
 cd the-seed
+
+# 1. Validate core architecture, systems specs, and all 10 templates
 python scripts/validate_world.py
-python scripts/nexus_convert.py --demo
+
+# 2. Run Seed Nexus cross-world conversion self-tests
 python scripts/nexus_convert.py --test
+
+# 3. Preview a cross-genre avatar conversion demo
+python scripts/nexus_convert.py --demo
+
+# 4. Generate Seed Nexus Architect Passport SVG cards
+python scripts/generate_nexus_card.py
 ```
 
-See [`ECOSYSTEM.md`](./ECOSYSTEM.md) for external community worlds built on **The Seed** (including World #001: [`waterdolphinkiller/sao-100-floors`](https://github.com/waterdolphinkiller/sao-100-floors)).
+Ready to contribute? Read **[`CONTRIBUTING.md`](./CONTRIBUTING.md)**, open an RFC via [`rfcs/0000-template.md`](./rfcs/0000-template.md), or register your own World-Pack in **[`ECOSYSTEM.md`](./ECOSYSTEM.md)**.
+
+---
+
+## 🌍 Ecosystem Worlds (Powered by The Seed)
+
+External World-Packs live in completely independent community repositories:
+
+| ID | External Community Repository | Genre | Status |
+| :--- | :--- | :--- | :--- |
+| **World-Pack #001** | [`waterdolphinkiller/sao-100-floors`](https://github.com/waterdolphinkiller/sao-100-floors) | Non-commercial 100-floor floating citadel co-creation RPG (28+ floors illuminated + live browser 3D demos) | 🟢 Active |
+| **World-Pack #002+** | *Plant your own world!* | Fantasy / Sci-Fi / Cultivation / Original | 🌱 Register via PR to [`ECOSYSTEM.md`](./ECOSYSTEM.md) |
+
+---
+
+## ⚖️ Dual License & IP Firewall
+
+- **Engine code, protocols, schemas, and scripts** (`kernel/`, `nexus/`, `engine/`, `scripts/`): **[MIT License](./LICENSE)**
+- **System specifications & 10 starter templates** (`systems/`, `templates/`, `docs/`): **CC BY-SA 4.0**
+- **Strict IP Firewall**: `The Seed` is a 100% original, trademark-free open-source engine. Independent World-Pack maintainers are solely responsible for content licensing in their own external repositories.

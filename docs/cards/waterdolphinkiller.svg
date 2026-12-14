@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="250" viewBox="0 0 720 250" role="img" aria-label="The Seed Nexus Passport for @waterdolphinkiller">
+  <defs>
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#08141A"/>
+      <stop offset="100%" stop-color="#10232C"/>
+    </linearGradient>
+    <linearGradient id="borderGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#F5C451"/>
+      <stop offset="50%" stop-color="#2EE6A6"/>
+      <stop offset="100%" stop-color="#F5C451"/>
+    </linearGradient>
+    <radialGradient id="orbGlow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#2EE6A6" stop-opacity="0.32"/>
+      <stop offset="100%" stop-color="#2EE6A6" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="hexGrid" width="28" height="28" patternUnits="userSpaceOnUse">
+      <path d="M28 0 L0 0 0 28" fill="none" stroke="rgba(255,255,255,0.035)" stroke-width="1"/>
+    </pattern>
+  </defs>
+
+  <!-- Base Frame with Chamfered Optical Cut -->
+  <path d="M18 4 H702 L716 18 V232 L702 246 H18 L4 232 V18 Z" fill="url(#bgGrad)" stroke="url(#borderGrad)" stroke-width="1.8"/>
+  <path d="M18 4 H702 L716 18 V232 L702 246 H18 L4 232 V18 Z" fill="url(#hexGrid)"/>
+  <circle cx="605" cy="116" r="108" fill="url(#orbGlow)"/>
+
+  <!-- Top Telemetry Bar -->
+  <rect x="40" y="24" width="10" height="10" transform="rotate(45 45 29)" fill="#2EE6A6"/>
+  <text x="62" y="33" fill="#2EE6A6" font-family="Consolas, Menlo, monospace" font-size="11.5" letter-spacing="2.2" font-weight="700">THE SEED // NEXUS ARCHITECT PASSPORT</text>
+  <rect x="478" y="18" width="202" height="24" rx="4" fill="#241D0B" stroke="#F5C451" stroke-opacity="0.7" stroke-width="1"/>
+  <text x="579" y="34" text-anchor="middle" fill="#F5C451" font-family="Consolas, Menlo, monospace" font-size="10.5" letter-spacing="1.2" font-weight="700">GENESIS SEED ARCHITECT</text>
+
+  <!-- Divider -->
+  <line x1="40" y1="54" x2="680" y2="54" stroke="rgba(255,255,255,0.12)" stroke-width="1"/>
+
+  <!-- Identity Block -->
+  <text x="40" y="96" fill="#F5FBFC" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="30" font-weight="800" letter-spacing="0.4">@waterdolphinkiller</text>
+  <text x="40" y="122" fill="#9AC2CC" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="14.5" font-weight="500">Founder &amp; Seed Core Architect</text>
+
+  <!-- Stats Strip -->
+  <g transform="translate(40, 140)">
+    <text x="0" y="14" fill="#6F94A0" font-family="Consolas, Menlo, monospace" font-size="10.5" letter-spacing="1">WORLDS PLANTED</text>
+    <text x="0" y="31" fill="#F5C451" font-family="Consolas, Menlo, monospace" font-size="16" font-weight="700">01</text>
+
+    <text x="148" y="14" fill="#6F94A0" font-family="Consolas, Menlo, monospace" font-size="10.5" letter-spacing="1">CORE MERGES</text>
+    <text x="148" y="31" fill="#2EE6A6" font-family="Consolas, Menlo, monospace" font-size="16" font-weight="700">01</text>
+
+    <text x="278" y="14" fill="#6F94A0" font-family="Consolas, Menlo, monospace" font-size="10.5" letter-spacing="1">ACTIVE SINCE</text>
+    <text x="278" y="31" fill="#E3F2F5" font-family="Consolas, Menlo, monospace" font-size="16" font-weight="700">2026-12</text>
+  </g>
+
+  <!-- Specialty Chips -->
+  <g transform="translate(40, 182)"><rect width="101" height="26" rx="6" fill="rgba(255,255,255,0.05)" stroke="#2EE6A6" stroke-opacity="0.38" stroke-width="1"/><text x="50" y="17" text-anchor="middle" fill="#D9EEF2" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="11.5" font-weight="600">Kernel Spec</text></g>
+  <g transform="translate(151, 182)"><rect width="94" height="26" rx="6" fill="rgba(255,255,255,0.05)" stroke="#2EE6A6" stroke-opacity="0.38" stroke-width="1"/><text x="47" y="17" text-anchor="middle" fill="#D9EEF2" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="11.5" font-weight="600">Seed Nexus</text></g>
+  <g transform="translate(255, 182)"><rect width="87" height="26" rx="6" fill="rgba(255,255,255,0.05)" stroke="#2EE6A6" stroke-opacity="0.38" stroke-width="1"/><text x="43" y="17" text-anchor="middle" fill="#D9EEF2" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="11.5" font-weight="600">Web3D PBR</text></g>
+  <g transform="translate(352, 182)"><rect width="129" height="26" rx="6" fill="rgba(255,255,255,0.05)" stroke="#2EE6A6" stroke-opacity="0.38" stroke-width="1"/><text x="64" y="17" text-anchor="middle" fill="#D9EEF2" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="11.5" font-weight="600">World-Pack #001</text></g>
+
+  <!-- Right Emblem: Sacred Geometric Seed Core -->
+  <g transform="translate(608, 132)">
+    <circle cx="0" cy="0" r="56" fill="none" stroke="#F5C451" stroke-opacity="0.28" stroke-width="1.2" stroke-dasharray="6 4"/>
+    <circle cx="0" cy="0" r="44" fill="none" stroke="#2EE6A6" stroke-opacity="0.55" stroke-width="1.4"/>
+    <polygon points="0,-34 29,-17 29,17 0,34 -29,17 -29,-17" fill="rgba(46,230,166,0.08)" stroke="#F5C451" stroke-width="1.5"/>
+    <polygon points="0,-20 17,0 0,20 -17,0" fill="#2EE6A6" fill-opacity="0.22" stroke="#2EE6A6" stroke-width="1.4"/>
+    <circle cx="0" cy="0" r="5.5" fill="#F5C451"/>
+    <text x="0" y="74" text-anchor="middle" fill="#8AB2BD" font-family="Consolas, Menlo, monospace" font-size="10" letter-spacing="1.8">ID // GEN-000</text>
+  </g>
+
+  <!-- Bottom Protocol Signature -->
+  <text x="40" y="232" fill="#5D808C" font-family="Consolas, Menlo, monospace" font-size="10" letter-spacing="1.2">SEED NEXUS PROTOCOL v1.0  •  OPEN-SOURCE VIRTUAL WORLD KERNEL (MIT)</text>
+</svg>

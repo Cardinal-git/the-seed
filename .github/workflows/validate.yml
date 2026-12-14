@@ -16,8 +16,9 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: "20"
-      - name: Validate Seed Schemas & Nexus Converter
+      - name: Generate Architect Passport Cards & Validate Seed Core
         run: |
+          python scripts/generate_nexus_card.py
           python scripts/validate_world.py
           python scripts/nexus_convert.py --test
       - name: Syntax Check Web3D Engine Modules

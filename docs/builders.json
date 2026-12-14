@@ -1,0 +1,15 @@
+{
+  "schema_version": "1.0.0",
+  "architects": [
+    {
+      "handle": "waterdolphinkiller",
+      "display_name": "waterdolphinkiller",
+      "tier": "GENESIS",
+      "role": "Founder & Seed Core Architect",
+      "specialties": ["Kernel Spec", "Seed Nexus", "Web3D PBR", "World-Pack #001"],
+      "worlds_planted": 1,
+      "merged_prs": 1,
+      "since": "2026-12"
+    }
+  ]
+}

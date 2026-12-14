@@ -232,7 +232,7 @@ function buildAutoSkinnedHumanoid(model, box, size, center, H, role) {
         b1 = 1; w1 = spineW;
         b2 = 2; w2 = headW;
       } else {
-        // Lower body: smooth Hips -> LeftLeg / RightLeg split (clean even on Kirito's split coat!)
+        // Lower body: smooth Hips -> LeftLeg / RightLeg split (clean even on long split coats!)
         const legDepth = smoothstep(0.49, 0.37, yn);
         const leftRatio = smoothstep(-0.025 * H, 0.025 * H, x);
         const wL = legDepth * leftRatio;

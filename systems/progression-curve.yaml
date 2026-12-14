@@ -1,0 +1,105 @@
+# The Seed — Universal Zone 1-100 Progression & Scaling Baseline
+# Pure mathematical reference curve for tower / multi-zone world-packs.
+# License: MIT (100% trademark-free engine baseline)
+
+schema_version: "1.0.0"
+model: "smooth_cubic_progression"
+formulas:
+  exp_to_next: "floor(120 * (L ^ 2.15) + 80 * L)"
+  player_max_hp: "floor(250 + 68 * (L - 1) + 1.85 * ((L - 1) ^ 2) + 14 * VIT)"
+  mob_base_hp: "floor(140 + 42 * Z + 2.4 * (Z ^ 2))"
+  boss_hp_per_bar: "floor(950 + 310 * Z + 16.5 * (Z ^ 2))"
+  defense_mitigation: "DEF / (DEF + 180 + 18 * attacker_level)"
+
+tiers:
+  - tier_id: 1
+    name: "Awakening Frontier"
+    zone_range: [1, 10]
+    recommended_level: [1, 16]
+    boss_hp_bars: 3
+    material_grade: "Iron / Copper / Coarse Hide"
+    currency_reward_base: [45, 320]
+    ai_aggression: "telegraphed_basic"
+
+  - tier_id: 2
+    name: "Wildlands & Foothills"
+    zone_range: [11, 25]
+    recommended_level: [17, 34]
+    boss_hp_bars: 4
+    material_grade: "Tempered Steel / Silver-Alloy / Treated Leather"
+    currency_reward_base: [350, 1200]
+    ai_aggression: "flanking_and_combo"
+
+  - tier_id: 3
+    name: "Deep Strongholds"
+    zone_range: [26, 45]
+    recommended_level: [35, 54]
+    boss_hp_bars: 4
+    material_grade: "Folded Carbon Steel / Runed Bronze / Crystal Fiber"
+    currency_reward_base: [1300, 3800]
+    ai_aggression: "phase_shift_and_status"
+
+  - tier_id: 4
+    name: "Highland Citadel"
+    zone_range: [46, 65]
+    recommended_level: [55, 74]
+    boss_hp_bars: 5
+    material_grade: "Mythic Alloy / Meteorite Ore / Dragonscale Weave"
+    currency_reward_base: [4000, 9500]
+    ai_aggression: "adaptive_counter_and_hazard"
+
+  - tier_id: 5
+    name: "Ascendant Spire"
+    zone_range: [66, 85]
+    recommended_level: [75, 90]
+    boss_hp_bars: 5
+    material_grade: "Astral Titanium / Void Crystal / Ancient Silk"
+    currency_reward_base: [10000, 24000]
+    ai_aggression: "multi_stance_raid_coordination"
+
+  - tier_id: 6
+    name: "Apex Sanctuary"
+    zone_range: [86, 100]
+    recommended_level: [91, 100]
+    boss_hp_bars: 6
+    material_grade: "Prismatic Adamant / Genesis Core / Sovereign Thread"
+    currency_reward_base: [26000, 68000]
+    ai_aggression: "apex_autonomous_tactics"
+
+milestones:
+  - zone: 1
+    recommended_level: 3
+    player_avg_hp: 410
+    mob_hp: 185
+    boss_bars: 3
+    boss_total_hp: 3825
+  - zone: 10
+    recommended_level: 16
+    player_avg_hp: 1920
+    mob_hp: 800
+    boss_bars: 3
+    boss_total_hp: 17100
+  - zone: 25
+    recommended_level: 34
+    player_avg_hp: 4950
+    mob_hp: 2690
+    boss_bars: 4
+    boss_total_hp: 76050
+  - zone: 50
+    recommended_level: 60
+    player_avg_hp: 11800
+    mob_hp: 8240
+    boss_bars: 5
+    boss_total_hp: 288500
+  - zone: 75
+    recommended_level: 83
+    player_avg_hp: 20400
+    mob_hp: 16790
+    boss_bars: 5
+    boss_total_hp: 685125
+  - zone: 100
+    recommended_level: 100
+    player_avg_hp: 29500
+    mob_hp: 28340
+    boss_bars: 6
+    boss_total_hp: 1181700
