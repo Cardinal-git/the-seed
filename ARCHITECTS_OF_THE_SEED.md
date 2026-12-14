@@ -11,6 +11,7 @@
 | 建築師 | 稱號階級 | 核心職責與貢獻領域 | Nexus 通行證 |
 | :--- | :--- | :--- | :--- |
 | **[@waterdolphinkiller](https://github.com/waterdolphinkiller)** | `GENESIS SEED`（創始種子建築師） | 創辦 `The Seed` 雙倉分離架構、自治世界內核規範、Seed Nexus 轉換協議、Web3D PBR 執行時與首個生態旗艦世界包 | [查看 SVG 通行證](./docs/cards/waterdolphinkiller.svg) |
+| **[@HentaiP](https://github.com/HentaiP)** | `KERNEL MASTER`（內核大建築師 · PR #1） | 打造 `kernel/runtime/` 參考實作、嚴格世界包驗證器、`mistweir` 原創示範世界與 83 項離線測試 | [查看 SVG 通行證](./docs/cards/HentaiP.svg) |
 
 ---
 

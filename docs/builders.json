@@ -10,6 +10,16 @@
       "worlds_planted": 1,
       "merged_prs": 1,
       "since": "2026-12"
+    },
+    {
+      "handle": "HentaiP",
+      "display_name": "HentaiP",
+      "tier": "KERNEL_MASTER",
+      "role": "Kernel Runtime & Strict Validator Architect (PR #1)",
+      "specialties": ["Kernel Runtime", "Strict Audit", "Flag Gatekeeper", "83 Unit Tests"],
+      "worlds_planted": 0,
+      "merged_prs": 1,
+      "since": "2026-12"
     }
   ]
 }
