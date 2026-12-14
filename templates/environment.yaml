@@ -1,0 +1,26 @@
+schema: "the-seed/sensory-bus/v1"
+zone_id: "zone-001"
+zone_name: "Opening Plaza"
+diameter_km: 10.0
+gravity_g: 1.0
+
+atmosphere:
+  temperature_c: 20.0
+  humidity_pct: 55
+  wind_speed_ms: 3.0
+  wind_direction: "NW"
+
+sight:
+  sky_preset: "rayleigh_clear"
+  fog_density: 0.0024
+
+hearing:
+  acoustic_profile: "open_plaza"
+  layers: ["wind_breeze", "fountain_water", "distant_bell"]
+
+touch:
+  ground_materials: ["cobblestone", "meadow_grass"]
+  surface_friction: 0.85
+
+smell:
+  primary_notes: ["warm_stone", "fresh_grass", "hearth_bread"]

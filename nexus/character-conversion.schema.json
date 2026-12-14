@@ -1,0 +1,81 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/waterdolphinkiller/the-seed/blob/main/nexus/character-conversion.schema.json",
+  "title": "The Seed Nexus Cross-World Character Packet v1.0",
+  "type": "object",
+  "required": [
+    "schema",
+    "avatar_id",
+    "display_name",
+    "origin_world",
+    "skills",
+    "vaulted_origin_assets",
+    "integrity_hash"
+  ],
+  "properties": {
+    "schema": {
+      "const": "the-seed/nexus-avatar/v1"
+    },
+    "avatar_id": {
+      "type": "string",
+      "pattern": "^[a-z0-9_-]{3,40}$"
+    },
+    "display_name": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 48
+    },
+    "origin_world": {
+      "type": "string",
+      "description": "World ID where this avatar packet was exported."
+    },
+    "target_world": {
+      "type": "string",
+      "description": "Destination World ID (optional for neutral export)."
+    },
+    "height_m": {
+      "type": "number",
+      "minimum": 0.8,
+      "maximum": 2.6
+    },
+    "combat_level_normalized": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 200
+    },
+    "skills": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "integer",
+        "minimum": 0,
+        "maximum": 1000
+      },
+      "description": "Skill proficiency map (0-1000 scale) mapped to canonical Seed skill domains."
+    },
+    "suspended_skills": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "integer",
+        "minimum": 0,
+        "maximum": 1000
+      },
+      "description": "Skills temporarily suspended by target world ruleset (e.g., magic in a zero-magic world)."
+    },
+    "titles": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "vaulted_origin_assets": {
+      "type": "object",
+      "required": ["currency_vaulted", "exclusive_items_count"],
+      "properties": {
+        "currency_vaulted": { "type": "boolean" },
+        "exclusive_items_count": { "type": "integer", "minimum": 0 }
+      }
+    },
+    "integrity_hash": {
+      "type": "string",
+      "pattern": "^sha256:[0-9a-f]{64}$"
+    }
+  }
+}

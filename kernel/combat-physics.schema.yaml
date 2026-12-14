@@ -1,0 +1,32 @@
+# The Seed — Action Combat & Skill Frame-Data Schema v1.0
+# Enforces physical readability: telegraphed windup, hitstop, parry windows & cooperative Switch.
+
+schema: "the-seed/combat-physics/v1"
+
+combat_model: "melee_skill_frames"   # melee_skill_frames | ballistic | hybrid | non_combat
+magic_enabled: false
+friendly_fire_safe_zone: false
+
+timing_constants:
+  just_parry_window_ms: 160
+  hitstop_light_ms: 35
+  hitstop_parry_ms: 55
+  hitstop_finisher_ms: 90
+  switch_aggro_transfer_sec: 1.8
+
+sample_skill:
+  id: "slant_vertical_arc"
+  weapon_class: "one_handed_straight_sword"
+  proficiency_req: 0
+  windup_ms: 210
+  active_ms: 180
+  recovery_lock_ms: 340
+  damage_multiplier: 1.45
+  stagger_value: 28
+  trail_color_hex: "#7DEAFF"
+
+boss_design_invariants:
+  min_major_telegraph_ms: 750
+  multi_bar_hp_supported: true
+  phase_transition_required: true
+  pay_to_win_bypass_allowed: false

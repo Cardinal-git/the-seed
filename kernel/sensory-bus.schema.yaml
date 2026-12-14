@@ -1,0 +1,46 @@
+# The Seed — 5-Sense Physical Environment Bus Schema v1.0
+# Every zone/floor/region in a Seed-compatible World-Pack declares these physical cues
+# so Web3D shaders, spatial audio engines, and future sensory rigs share one truth.
+
+schema: "the-seed/sensory-bus/v1"
+
+zone_id: "zone-001"
+zone_name: "Starter Citadel & Sunlit Meadow"
+diameter_km: 10.0
+gravity_g: 1.0
+
+atmosphere:
+  temperature_c: 21.5
+  humidity_pct: 54
+  barometric_hpa: 1013
+  wind_speed_ms: 3.4
+  wind_direction: "NW"
+  weather_cycle: ["clear_sunlit", "light_breeze", "golden_dusk", "summer_shower"]
+
+sight:
+  sky_preset: "rayleigh_clear"
+  sun_elevation_deg: 42
+  fog_density: 0.0024
+  dominant_palette: ["#F5F1E8", "#3B7A57", "#69AEE2", "#D8B87E"]
+  landmark_visibility_km: 6.5
+
+hearing:
+  acoustic_profile: "open_plaza"   # open_plaza | stone_cathedral | forest_canopy | canyon_echo | cavern
+  ambient_db: 46
+  layers:
+    - "distant_bronze_bell"
+    - "fountain_water_trickle"
+    - "meadow_wind_rustle"
+
+touch:
+  ground_materials: ["european_cobblestone", "packed_earth", "tall_meadow_grass"]
+  surface_friction: 0.85
+  air_feel: "warm afternoon sun with crisp highland breeze"
+
+smell:
+  primary_notes: ["sun_warmed_limestone", "fresh_clover", "bakery_rye_bread"]
+  secondary_notes: ["forge_charcoal", "fountain_mist"]
+
+taste_local_specialties:
+  - "honey_glazed_rye_loaf"
+  - "spiced_meadow_herb_stew"
