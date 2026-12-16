@@ -118,7 +118,8 @@ the-seed/
 │   ├── KERNEL_SPEC.md
 │   ├── sensory-bus.schema.yaml
 │   ├── combat-physics.schema.yaml
-│   └── world-pack.schema.yaml
+│   ├── world-pack.schema.yaml
+│   └── skills/the-seed-kernel/               # 核心層的 AI 代理技能：SKILL.md＋references/（世界包、驗證、遊玩、MCP、伺服器、SDK 規則；其他層之後各自補上）
 │
 ├── nexus/                                    # Seed Nexus 跨世界化身轉換協議
 │   ├── NEXUS_PROTOCOL.md
