@@ -1,0 +1,29 @@
+# The Seed — 開源虛擬世界核心引擎
+
+> 一套零第三方商標的開源虛擬世界核心引擎，將通用內核規範、11 套件 Python SDK（`theseed`）、MCP/Docker 伺服器、Web3D PBR 執行時與 Seed Nexus 跨世界化身轉換協議，與各獨立社群 World-Pack 完全解耦。
+
+- **官方網站**: https://waterdolphinkiller.github.io/the-seed/
+- **GitHub 倉庫**: https://github.com/waterdolphinkiller/the-seed
+- **授權**: MIT（程式碼、SDK、伺服器、Schema、腳本與測試）；`templates/`、`kernel/*.md`、`nexus/*.md` 另提供 CC BY-SA 4.0
+- **快照**: `64cd7eb` (2026-12-19) · 1 stars · 11 SDK 套件 · 2 個生態世界
+
+## 前沿核心技術
+1. **11 套件跨平台 Python SDK（`theseed`）**: Python 3.11+、零重框架依賴（標準庫 + PyYAML）、`O_NOFOLLOW` / Windows handle 釘選安全 I/O、嚴格拒絕重複鍵的單一 JSON 解碼器與 `INVARIANTS.md` 測試鎖定。
+2. **MCP 與 Docker 伺服器**: 離線 JSON-RPC 2.0 stdio 伺服器 `seed-mcp`（含記憶體暫存驗證 `validate_zone_files`）與支援 HTTP 的 `seed-server` Docker 映像（Linux / macOS / Windows 啟動腳本）。
+3. **Web3D PBR 執行時**: Meshopt `.glb` 即時 GPU 9 骨骼自動綁骨、世界空間反重複風化＋接觸陰影 Shader、閒置 0% CPU/GPU 多邊形消散特效，以及零依賴五感潛行登入過場（`dive-login.js`）。
+4. **五感物理總線與預判戰鬥**: `sensory-bus.schema.yaml`（視/聽/觸溫/嗅/味五感參數）、`180–450 ms` 前搖動作幀數、`Just Parry` 與 `Switch` 輪換機制。
+5. **Seed Nexus Protocol v1.0**: 跨世界熟練度（0–1000）無損映射、貨幣與專屬裝備安全封存、SHA-256 `integrity_hash` 往復校驗。
+6. **自動化 IP 防火牆與三系統 CI**: 掃描 9 個核心目錄防止商標污染，並於 Linux / macOS / Windows（Python 3.11 與 3.x）執行完整測試矩陣。
+
+## 開放討論中的 RFC
+- [PR #10: RFC-0004｜玩家 API（seed-server /play）](https://github.com/waterdolphinkiller/the-seed/pull/10)
+- [PR #9: RFC-0003｜多人共用世界](https://github.com/waterdolphinkiller/the-seed/pull/9)
+- [PR #8: RFC-0002｜跨區存檔與共用旗標](https://github.com/waterdolphinkiller/the-seed/pull/8)
+- [PR #6: RFC-0001｜角色骨架與動畫格式（Humanoid / VRMA）](https://github.com/waterdolphinkiller/the-seed/pull/6)
+
+## 最新提交紀錄
+- `64cd7eb` (2026-12-19) docs(techniques): Web3D 世界包效能與環境技法筆記 v0.1 (#11)
+- `b1a9a9b` (2026-12-17) docs: 文句整理＋repo map／SDK 事實更新 (#7)
+- `74c591b` (2026-12-16) feat(sdk): cross-platform Python SDK (theseed) and Docker server (#5)
+- `374e858` (2026-12-15) Merge pull request #4 from kttcat/conversion-social-crafting-v1
+- `62ce469` (2026-12-15) feat(profiles): add social_crafting_v1 conversion profile RFC

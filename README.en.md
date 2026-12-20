@@ -5,6 +5,8 @@
   <strong>English</strong> |
   <a href="./README.ja.md">🇯🇵 日本語</a>
   &nbsp;·&nbsp;
+  <a href="https://waterdolphinkiller.github.io/the-seed/en/">🌐 Website</a>
+  &nbsp;·&nbsp;
   <a href="./ARCHITECTURE.md">📐 Architecture</a>
   &nbsp;·&nbsp;
   <a href="./ROADMAP.md">🗺️ Open Roadmap</a>
@@ -38,23 +40,24 @@ Virtual-world projects usually stall on one of two things: every team rebuilds t
 
 `The Seed` splits the job in two: a **core engine** and **independent world packs** (World-Packs):
 
-1. **A trademark-free core**: this repository holds only original specifications, math, cross-world conversion protocols, Web3D PBR modules and 11 templates — no third-party trademarks or copyrighted lore.
+1. **A trademark-free core**: this repository holds only original specifications, math, cross-world conversion protocols, Web3D PBR modules and 11 templates (10 core templates + the `persona.md` narrative companion) — no third-party trademarks or copyrighted lore.
 2. **Fork and start**: drop a `world-pack.yaml` into any repo and grow your own tower RPG, fantasy realm, sci-fi arena or social hub.
 3. **Connected worlds (Seed Nexus)**: any two worlds that follow the protocol can move player levels, proficiencies and reputation across via plain JSON.
 
 ---
 
-## 🧩 Seven Core Modules & Division of Labor
+## 🧩 Eight Core Modules & Division of Labor
 
 | Module | Directory / Entrypoint | Scope | Ideal Contributors |
 | :--- | :--- | :--- | :--- |
 | **1. Autonomous World Kernel** | [`kernel/`](./kernel/) · [`systems/kernel/`](./systems/kernel/README.md) | Dual-process ecology balancing, sensory safety bus (zero-pain cap, accessibility, instant logout), safe zones | Systems & backend architects |
 | **2. Seed Nexus Protocol** | [`nexus/`](./nexus/) · [`scripts/nexus_convert.py`](./scripts/nexus_convert.py) | Cross-world avatar conversion schema, proficiency weight mapping, genre-safe inventory vaulting CLI | Protocol & Python/Rust engineers |
 | **3. Universal RPG Systems** | [`systems/`](./systems/) · [`progression-curve.yaml`](./systems/progression-curve.yaml) | Lv.1–100 curves, telegraphed action combat frames, Just Parry, Switch/Relay, multi-bar bosses, guilds | Game designers & combat programmers |
-| **4. Web3D PBR Runtime** | [`engine/web3d/`](./engine/web3d/) | Humanoid auto-rig loader, world-space PBR weathering shader, blade trails & digital dissolution VFX | Three.js / WebGPU / GLSL engineers |
-| **5. 11 Plug-and-Play Templates** | [`templates/`](./templates/) | `world-pack`, zone, environment, boss, skill, item, quest, NPC persona, guild, and spatial audio specs | Worldbuilders & technical writers |
+| **4. Web3D PBR Runtime** | [`engine/web3d/`](./engine/web3d/) · [`docs/techniques/`](./docs/techniques/web3d-world-pack-techniques.md) | Humanoid auto-rig loader, world-space PBR weathering shader, blade trails, digital dissolution VFX & Web3D perf/env notes | Three.js / WebGPU / GLSL engineers |
+| **5. 10 Core + 1 Companion Templates** | [`templates/`](./templates/) · [`templates/README.md`](./templates/README.md) | 10 core templates (`world-pack`, zone, environment, boss, skill, item, quest, NPC card, guild, spatial audio) + `persona.md` narrative companion | Worldbuilders & technical writers |
 | **6. Validation & Honor Tooling** | [`scripts/`](./scripts/) · [`.github/workflows/`](./.github/workflows/validate.yml) | Schema/world-pack validator, unit tests, automated SVG Architect Passport generator | DevOps & tooling contributors |
 | **7. Open Governance & Ecosystem** | [`GOVERNANCE.md`](./GOVERNANCE.md) · [`rfcs/`](./rfcs/) · [`ECOSYSTEM.md`](./ECOSYSTEM.md) | Open RFC review, community-editable roadmap, certified external World-Pack registry | Maintainers & World-Pack Founders |
+| **8. Python SDK, Server & Agent Skill** | [`sdk/python/`](./sdk/python/) · [`server/`](./server/) · [`docs/MCP.md`](./docs/MCP.md) · [`kernel/skills/the-seed-kernel/`](./kernel/skills/the-seed-kernel/SKILL.md) | 11 `theseed` packages (Python 3.11+), `seed` / `seed-mcp` CLI, MCP over HTTP / Docker image & AI agent kernel skill | Python / MCP / backend engineers |
 
 ---
 
@@ -89,7 +92,7 @@ A merged core PR or certified external World-Pack gets your name written into **
 git clone https://github.com/waterdolphinkiller/the-seed.git
 cd the-seed
 
-# 1. Validate core architecture, systems specs, and all 11 templates
+# 1. Validate core architecture, systems specs, and all 10 core templates
 python scripts/validate_world.py
 
 # 2. Run Seed Nexus cross-world conversion self-tests
@@ -101,11 +104,13 @@ python scripts/nexus_convert.py --demo
 # 4. Generate Seed Nexus Architect Passport SVG cards
 python scripts/generate_nexus_card.py
 
-# 5. Python SDK (Python 3.11+) and MCP server
+# 5. Python SDK (Python 3.11+) and MCP server (Windows: sdk\python\dev-install.ps1)
 sdk/python/dev-install.sh
 seed audit kernel/runtime/examples/mistweir --strict
 seed-mcp --root kernel/runtime/examples/mistweir
 ```
+
+SDK docs: [`sdk/python/README.md`](./sdk/python/README.md) · invariants: [`sdk/python/INVARIANTS.md`](./sdk/python/INVARIANTS.md) · MCP: [`docs/MCP.md`](./docs/MCP.md) · AI agent skill: [`kernel/skills/the-seed-kernel/SKILL.md`](./kernel/skills/the-seed-kernel/SKILL.md) · Docker server (`server/run_linux.sh`, `run_mac.sh`, `run_windows.ps1`): [`server/README.md`](./server/README.md) · Web3D perf/env notes: [`docs/techniques/web3d-world-pack-techniques.md`](./docs/techniques/web3d-world-pack-techniques.md).
 
 Want to contribute? Read **[`CONTRIBUTING.md`](./CONTRIBUTING.md)**, open an RFC via [`rfcs/0000-template.md`](./rfcs/0000-template.md), or register your World-Pack in **[`ECOSYSTEM.md`](./ECOSYSTEM.md)**.
 
@@ -125,6 +130,6 @@ External World-Packs live in independent community repositories:
 
 ## ⚖️ Dual License & IP Firewall
 
-- **Engine code, protocols, schemas, and scripts** (`kernel/`, `nexus/`, `engine/`, `scripts/`): **[MIT License](./LICENSE)**
-- **System specifications & 11 starter templates** (`systems/`, `templates/`, `docs/`): **CC BY-SA 4.0**
+- **Engine code, protocols, schemas, SDK, server, scripts, and tests** (`kernel/`, `nexus/`, `engine/`, `scripts/`, `sdk/`, `server/`, `tests/`): **[MIT License](./LICENSE)** (all 12 `pyproject.toml` files in `sdk/python/` and `server/seed-server/` declare `license = "MIT"`).
+- **Worldbuilding templates & spec docs** (`templates/`, `kernel/*.md`, `nexus/*.md`): additionally available under **CC BY-SA 4.0** per [`LICENSE`](./LICENSE).
 - **IP firewall**: the `The Seed` core is original and trademark-free. Each external World-Pack's maintainers are responsible for their own content licensing.

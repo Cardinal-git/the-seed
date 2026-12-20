@@ -1,0 +1,597 @@
+<!DOCTYPE html>
+<html lang="en" data-lang="en" data-base-prefix="../">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>The Seed — Open-Source Virtual World Kernel | Python SDK, MCP, Web3D PBR &amp; Seed Nexus</title>
+  <meta name="description" content="The Seed is a 100% trademark-free open-source virtual world kernel (MIT / CC BY-SA 4.0) decoupling core specs, an 11-package Python SDK (theseed), MCP/Docker server, Web3D PBR runtime, and the Seed Nexus cross-world avatar conversion protocol from independent community World-Packs.">
+  <meta name="keywords" content="The Seed, open-source virtual world kernel, Seed Nexus, Python SDK, MCP server, Web3D PBR, GPU auto-skinning, Three.js, WebGPU, sensory bus, world-pack">
+  <meta name="author" content="The Seed Open-Source Contributors">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+  <meta name="theme-color" content="#08141a">
+
+  <link rel="canonical" href="https://waterdolphinkiller.github.io/the-seed/en/">
+  <link rel="alternate" hreflang="zh-Hant" href="https://waterdolphinkiller.github.io/the-seed/">
+  <link rel="alternate" hreflang="en" href="https://waterdolphinkiller.github.io/the-seed/en/">
+  <link rel="alternate" hreflang="ja" href="https://waterdolphinkiller.github.io/the-seed/ja/">
+  <link rel="alternate" hreflang="x-default" href="https://waterdolphinkiller.github.io/the-seed/">
+
+  <link rel="describedby" href="https://waterdolphinkiller.github.io/the-seed/llms.txt" type="text/markdown">
+  <link rel="alternate" type="text/markdown" href="https://waterdolphinkiller.github.io/the-seed/en/index.md" title="The Seed Markdown Summary (EN)">
+  <link rel="alternate" type="application/atom+xml" href="https://waterdolphinkiller.github.io/the-seed/feed.xml" title="The Seed Live Pulse Feed">
+
+  <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
+  <link rel="stylesheet" href="../assets/styles.css">
+
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="The Seed">
+  <meta property="og:title" content="The Seed — Open-Source Virtual World Kernel">
+  <meta property="og:description" content="Trademark-free virtual world kernel with an 11-package Python SDK, MCP/Docker server, GPU 9-bone auto-rig Web3D PBR runtime, and Seed Nexus v1.0 cross-world conversion.">
+  <meta property="og:url" content="https://waterdolphinkiller.github.io/the-seed/en/">
+  <meta property="og:image" content="https://waterdolphinkiller.github.io/the-seed/assets/og-card.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="The Seed — Open-Source Virtual World Kernel">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:locale:alternate" content="zh_TW">
+  <meta property="og:locale:alternate" content="ja_JP">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="The Seed — Open-Source Virtual World Kernel">
+  <meta name="twitter:description" content="Decoupled Virtual World Kernel • 11-Package Python SDK • MCP/Docker • Web3D PBR • Seed Nexus v1.0">
+  <meta name="twitter:image" content="https://waterdolphinkiller.github.io/the-seed/assets/og-card.png">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebSite",
+        "@id": "https://waterdolphinkiller.github.io/the-seed/#website",
+        "url": "https://waterdolphinkiller.github.io/the-seed/",
+        "name": "The Seed — Open-Source Virtual World Kernel",
+        "inLanguage": ["zh-Hant", "en", "ja"],
+        "publisher": { "@id": "https://waterdolphinkiller.github.io/the-seed/#org" }
+      },
+      {
+        "@type": "Organization",
+        "@id": "https://waterdolphinkiller.github.io/the-seed/#org",
+        "name": "The Seed Open-Source Contributors",
+        "url": "https://github.com/waterdolphinkiller/the-seed",
+        "logo": "https://waterdolphinkiller.github.io/the-seed/assets/favicon.svg",
+        "sameAs": [
+          "https://github.com/waterdolphinkiller/the-seed",
+          "https://discord.gg/B5aDevWKFs"
+        ]
+      },
+      {
+        "@type": "WebPage",
+        "@id": "https://waterdolphinkiller.github.io/the-seed/en/#webpage",
+        "url": "https://waterdolphinkiller.github.io/the-seed/en/",
+        "name": "The Seed — Open-Source Virtual World Kernel",
+        "isPartOf": { "@id": "https://waterdolphinkiller.github.io/the-seed/#website" },
+        "about": { "@id": "https://waterdolphinkiller.github.io/the-seed/#software" },
+        "inLanguage": "en",
+        "datePublished": "2026-12-14",
+        "dateModified": "2026-12-19",
+        "primaryImageOfPage": "https://waterdolphinkiller.github.io/the-seed/assets/og-card.png"
+      },
+      {
+        "@type": "SoftwareSourceCode",
+        "@id": "https://waterdolphinkiller.github.io/the-seed/#source",
+        "name": "The Seed",
+        "codeRepository": "https://github.com/waterdolphinkiller/the-seed",
+        "url": "https://waterdolphinkiller.github.io/the-seed/en/",
+        "version": "0.1.0",
+        "license": "https://opensource.org/licenses/MIT",
+        "programmingLanguage": ["Python", "JavaScript", "GLSL", "YAML", "JSON"],
+        "runtimePlatform": ["Python 3.11+", "WebGL2 / Three.js", "Docker", "MCP (Model Context Protocol)"],
+        "author": { "@type": "Person", "name": "waterdolphinkiller", "url": "https://github.com/waterdolphinkiller" },
+        "contributor": [
+          { "@type": "Person", "name": "HentaiP", "url": "https://github.com/HentaiP" },
+          { "@type": "Person", "name": "kttcat", "url": "https://github.com/kttcat" }
+        ]
+      },
+      {
+        "@type": "SoftwareApplication",
+        "@id": "https://waterdolphinkiller.github.io/the-seed/#software",
+        "name": "The Seed — Virtual World Kernel & SDK",
+        "applicationCategory": "DeveloperApplication",
+        "operatingSystem": "Linux, macOS, Windows, Web Browser",
+        "softwareVersion": "0.1.0",
+        "url": "https://waterdolphinkiller.github.io/the-seed/en/",
+        "downloadUrl": "https://github.com/waterdolphinkiller/the-seed",
+        "license": "https://opensource.org/licenses/MIT",
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+      },
+      {
+        "@type": "BreadcrumbList",
+        "@id": "https://waterdolphinkiller.github.io/the-seed/en/#breadcrumb",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "The Seed", "item": "https://waterdolphinkiller.github.io/the-seed/" },
+          { "@type": "ListItem", "position": 2, "name": "English", "item": "https://waterdolphinkiller.github.io/the-seed/en/" }
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "@id": "https://waterdolphinkiller.github.io/the-seed/en/#faq",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "What is The Seed, and how is it different from a typical game engine?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "The Seed is a 100% trademark-free open-source virtual world kernel that decouples reusable specifications — a five-sense physics bus, telegraphed combat frames, cross-world avatar conversion, an 11-package Python SDK, MCP/Docker servers, and Web3D PBR modules — from independent World-Packs. Communities fork or reference the core without rebuilding infrastructure or getting locked to a single IP."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How does Seed Nexus prevent power creep and hyperinflation across worlds?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Seed Nexus Protocol v1.0 transfers identity and weighted muscle-memory proficiencies (0–1000 scale) while strictly stripping and vaulting local currencies and world-exclusive artifacts under origin_vault_ref. Incompatible magic skills are suspended rather than deleted, and every packet carries a deterministic SHA-256 integrity_hash for reversible round-trips."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How can AI coding agents safely author valid zones with The Seed?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Via seed-mcp (offline JSON-RPC 2.0 stdio MCP server) and seed-server (Docker HTTP), agents read schemas and templates and call validate_zone_files inside a private scratch directory before writing to disk. The repo also ships kernel/skills/the-seed-kernel/SKILL.md and 10 reference specs verified against code."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What license covers The Seed and how does the IP firewall work?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Engine code, protocols, schemas, SDK, server, scripts, and tests are licensed under MIT. Worldbuilding templates and core markdown specs in templates/, kernel/*.md, and nexus/*.md are additionally available under CC BY-SA 4.0 per LICENSE. Automated CI scans 9 core directories to keep third-party trademarks out of the core repository."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <header class="hud-header">
+    <div class="container hud-nav">
+      <a class="brand" href="../en/" aria-label="The Seed Home">
+        <img src="../assets/favicon.svg" alt="" width="28" height="28">
+        <span>THE SEED // KERNEL</span>
+      </a>
+      <nav class="nav-links" aria-label="Primary navigation">
+        <a href="#vision">Vision</a>
+        <a href="#tech">Tech Stack</a>
+        <a href="#nexus">Seed Nexus</a>
+        <a href="#ecosystem">Ecosystem</a>
+        <a href="#quickstart">Quickstart</a>
+        <a href="#faq">FAQ</a>
+      </nav>
+      <div class="nav-actions">
+        <div class="lang-switch" aria-label="Language switcher">
+          <a href="../" hreflang="zh-Hant">繁中</a>
+          <span class="active">EN</span>
+          <a href="../ja/" hreflang="ja">JA</a>
+        </div>
+        <a class="nav-gh" href="https://github.com/waterdolphinkiller/the-seed" rel="noopener">GitHub ↗</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <div class="telemetry-pill">
+            <span class="pulse-dot" aria-hidden="true"></span>
+            <span>AUTONOMOUS WORLD KERNEL v0.1.0</span>
+            <!-- BOT:START:PILL_DATE -->
+<span>HEAD <code data-metric="head_sha">64cd7eb</code> · 2026-12-19</span>
+<!-- BOT:END:PILL_DATE -->
+          </div>
+          <h1>Plant a <span class="accent">Trademark-Free</span> Open-Source Virtual World Kernel</h1>
+          <p class="lead-quote">
+            <strong>The Seed</strong> decouples reusable virtual-world infrastructure — an autonomous kernel, an 11-package Python SDK, MCP/Docker tooling, a Web3D PBR runtime, and the <strong>Seed Nexus</strong> cross-world conversion protocol — from independent community World-Packs so worlds can interconnect instead of dying in silos.
+          </p>
+          <div class="hero-badges">
+            <span class="badge emerald">MIT + CC BY-SA 4.0</span>
+            <span class="badge gold">100% Trademark-Free</span>
+            <span class="badge cyan">Python 3.11+ SDK (11 pkgs)</span>
+            <span class="badge">MCP / Docker</span>
+            <span class="badge">Web3D PBR / GLSL</span>
+            <span class="badge">Seed Nexus v1.0</span>
+          </div>
+          <div class="cta-row">
+            <button class="btn btn-dive" type="button" data-launch-dive>✦ Launch Dive-Login Preview (dive-login.js)</button>
+            <a class="btn btn-primary" href="#quickstart">5-Minute Quickstart</a>
+            <a class="btn btn-ghost" href="https://github.com/waterdolphinkiller/the-seed" rel="noopener">View Source on GitHub</a>
+          </div>
+          <div class="hero-sublinks">
+            <a href="../llms.txt">llms.txt v2.1</a>
+            <a href="../llms-full.txt">llms-full.txt</a>
+            <a href="../MCP.md">MCP Guide</a>
+            <a href="../techniques/web3d-world-pack-techniques.md">Web3D Techniques</a>
+            <a href="../feed.xml">Atom Feed</a>
+            <a href="https://discord.gg/B5aDevWKFs" rel="noopener">Discord</a>
+          </div>
+        </div>
+
+        <div class="core-stage" aria-label="The Seed Sacred Geometric Core">
+          <svg class="seed-core-svg" viewBox="0 0 360 360" role="img" aria-label="The Seed geometric core emblem">
+            <defs>
+              <radialGradient id="coreGlow" cx="50%" cy="50%" r="50%">
+                <stop offset="0%" stop-color="#2ee6a6" stop-opacity="0.38"/>
+                <stop offset="55%" stop-color="#3fe0ff" stop-opacity="0.14"/>
+                <stop offset="100%" stop-color="#050d12" stop-opacity="0"/>
+              </radialGradient>
+            </defs>
+            <circle cx="180" cy="180" r="158" fill="url(#coreGlow)"/>
+            <g class="spin-slow">
+              <circle cx="180" cy="180" r="142" fill="none" stroke="#3fe0ff" stroke-opacity="0.22" stroke-width="1.2" stroke-dasharray="10 8"/>
+              <circle cx="180" cy="38" r="4" fill="#3fe0ff"/>
+              <circle cx="303" cy="251" r="4" fill="#f5c451"/>
+              <circle cx="57" cy="251" r="4" fill="#2ee6a6"/>
+            </g>
+            <g class="spin-rev">
+              <circle cx="180" cy="180" r="112" fill="none" stroke="#f5c451" stroke-opacity="0.36" stroke-width="1.6" stroke-dasharray="6 6"/>
+              <polygon points="180,82 265,131 265,229 180,278 95,229 95,131" fill="rgba(46,230,166,0.06)" stroke="#f5c451" stroke-width="2"/>
+            </g>
+            <circle cx="180" cy="180" r="82" fill="none" stroke="#2ee6a6" stroke-opacity="0.58" stroke-width="1.6"/>
+            <polygon points="180,126 227,180 180,234 133,180" fill="rgba(63,224,255,0.16)" stroke="#2ee6a6" stroke-width="2"/>
+            <circle cx="180" cy="180" r="10" fill="#f5c451"/>
+          </svg>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="telemetry-heading">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">LIVE REPOSITORY TELEMETRY // BOT-SYNCED</span>
+          <h2 id="telemetry-heading">Real-Time Repo Metrics &amp; Verification Scale</h2>
+          <p>Pre-rendered statically into HTML by a GitHub Actions freshness bot on pushes and daily schedules so both humans and crawlers see verified, real metrics — advancing <code>lastmod</code> only when substantive data actually changes.</p>
+        </div>
+        <!-- BOT:START:KPI_STRIP -->
+<div class="kpi-grid">
+  <div class="kpi-card gold"><span class="kpi-label">GitHub Stars</span><span class="kpi-val" data-metric="stars">1</span><span class="kpi-note">Live telemetry</span></div>
+  <div class="kpi-card"><span class="kpi-label">Python SDK</span><span class="kpi-val">11</span><span class="kpi-note">theseed packages</span></div>
+  <div class="kpi-card cyan"><span class="kpi-label">SDK / Golden Tests</span><span class="kpi-val">19 / 10</span><span class="kpi-note">suites / golden turns</span></div>
+  <div class="kpi-card"><span class="kpi-label">Starter Templates</span><span class="kpi-val">11</span><span class="kpi-note">10 core + 1 companion</span></div>
+  <div class="kpi-card cyan"><span class="kpi-label">Open RFC PRs</span><span class="kpi-val" data-metric="open_prs">4</span><span class="kpi-note">Active drafts</span></div>
+  <div class="kpi-card gold"><span class="kpi-label">Ecosystem Worlds</span><span class="kpi-val">2</span><span class="kpi-note">Independent repos</span></div>
+</div>
+<!-- BOT:END:KPI_STRIP -->
+        <div class="bot-meta">
+          <!-- BOT:START:BOT_META -->
+<span>SYNC: <code>2026-12-19</code> · COMMIT: <code>64cd7eb</code> · SOURCE: <code>cached-or-local</code> · HASH: <code>83186089ff1cd285</code></span>
+<!-- BOT:END:BOT_META -->
+          <a href="../data/telemetry.json">Inspect telemetry.json ↗</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="vision" aria-labelledby="vision-heading">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">WHY THE SEED EXISTS // DECOUPLED ARCHITECTURE</span>
+          <h2 id="vision-heading">Ending Rebuilt Wheels &amp; Walled-Garden Virtual Worlds</h2>
+          <p>Ambitious virtual-world projects routinely stall rebuilding combat math, NPC boundary guards, and 3D loaders — or tangling engine code with third-party IP. <strong>The Seed</strong> cleanly splits the engine from the world.</p>
+        </div>
+        <div class="arch-diagram">
+          <article class="card emerald">
+            <span class="card-kicker">LAYER 1 · THE SEED CORE (MIT)</span>
+            <h3>Pure, Reusable Engine Core</h3>
+            <ul>
+              <li>Five-sense physics bus &amp; telegraphed combat frame schemas</li>
+              <li>11-package cross-platform Python SDK (<code>theseed</code>) with enforced invariants</li>
+              <li>Offline MCP server (<code>seed-mcp</code>) &amp; Docker HTTP server (<code>seed-server</code>)</li>
+              <li>Web3D PBR runtime modules &amp; 10 core + 1 companion templates</li>
+              <li>Automated IP firewall scanning 9 core directories</li>
+            </ul>
+          </article>
+          <div class="arch-bridge">
+            <strong style="font-size:0.9rem;letter-spacing:0.12em;">SEED NEXUS v1.0</strong>
+            <span style="margin:8px 0;color:var(--text-body);">⇄ Cross-world conversion<br>SHA-256 round-trip hash<br>Proficiency map · Vaulting</span>
+            <a href="https://github.com/waterdolphinkiller/the-seed/blob/main/nexus/NEXUS_PROTOCOL.md" rel="noopener">Protocol Spec ↗</a>
+          </div>
+          <article class="card gold">
+            <span class="card-kicker">LAYER 2 · INDEPENDENT WORLD-PACKS</span>
+            <h3>Sovereign Community Worlds</h3>
+            <ul>
+              <li>Vertical 100-floor towers, urban-fantasy archipelagos, sci-fi frontiers, or social hubs</li>
+              <li>Configurable rulesets (<code>magic_system: none</code>, combat frames, <code>social_crafting_v1</code>)</li>
+              <li>Strict legal and IP isolation — maintainers govern their own content</li>
+              <li>Connected avatars travel freely across participating Seed worlds</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="tech" aria-labelledby="tech-heading">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">FRONTIER ENGINEERING STACK // TESTED &amp; SHIPPED</span>
+          <h2 id="tech-heading">Six Core Technical Pillars</h2>
+        </div>
+        <div class="grid-3">
+          <article class="card emerald">
+            <span class="card-kicker">01 · PYTHON SDK (PEP 420)</span>
+            <h3>11-Package Minimal-Dependency SDK</h3>
+            <p>Python 3.11+ using stdlib + PyYAML only. <code>theseed.fs</code> pins root descriptors with <code>O_NOFOLLOW</code> (and Windows handle pinning rejecting reparse points) to block symlink escapes.</p>
+            <ul>
+              <li>Strict single JSON decoder rejects duplicate keys</li>
+              <li>19 SDK test suites, 10 golden turns, 26 compat cases</li>
+              <li>Every choke point enforced in <code>INVARIANTS.md</code></li>
+            </ul>
+            <div class="card-foot"><a href="https://github.com/waterdolphinkiller/the-seed/blob/main/sdk/python/INVARIANTS.md" rel="noopener">sdk/python/INVARIANTS.md ↗</a></div>
+          </article>
+
+          <article class="card cyan">
+            <span class="card-kicker">02 · MCP &amp; DOCKER RUNTIME</span>
+            <h3>AI-Agent-Native Authoring Loop</h3>
+            <p>Zero-SDK-dependency JSON-RPC 2.0 stdio MCP server (<code>seed-mcp</code>) plus containerized HTTP <code>seed-server</code> so coding agents validate zones before touching disk.</p>
+            <ul>
+              <li>Sandboxed <code>validate_zone_files</code> dry-run validation</li>
+              <li><code>kernel/skills/the-seed-kernel/SKILL.md</code> + 10 verified refs</li>
+              <li>Linux, macOS, and Windows Docker launcher scripts</li>
+            </ul>
+            <div class="card-foot"><a href="../MCP.md">docs/MCP.md ↗</a></div>
+          </article>
+
+          <article class="card gold">
+            <span class="card-kicker">03 · WEB3D PBR &amp; VFX</span>
+            <h3>GPU 9-Bone Auto-Skinning &amp; Shaders</h3>
+            <p>Browser ES Modules that decode Meshopt <code>.glb</code> models and auto-rig unrigged A-pose characters into 9-bone <code>THREE.SkinnedMesh</code> while preserving UVs.</p>
+            <ul>
+              <li>World-space anti-tiling weathering + contact AO (no extra FBOs)</li>
+              <li>0%-idle-CPU optical polygon shatter click bursts</li>
+              <li>Zero-dependency Five-Sense login overlay (<code>dive-login.js</code>)</li>
+            </ul>
+            <div class="card-foot"><a href="../techniques/web3d-world-pack-techniques.md">Web3D Techniques v0.1 ↗</a></div>
+          </article>
+
+          <article class="card">
+            <span class="card-kicker">04 · FIVE-SENSE PHYSICS BUS</span>
+            <h3>Sensory Bus &amp; Telegraphed Combat</h3>
+            <p><code>sensory-bus.schema.yaml</code> structures sight, hearing, thermoception, smell, and taste — powering today's shaders and AI narrators while preparing for future XR/haptic adapters.</p>
+            <ul>
+              <li><code>180–450 ms</code> Pre-Motion → Active → Recovery frames</li>
+              <li><code>Just Parry</code> &amp; cooperative <code>Switch</code> aggro handoff</li>
+              <li>Diminishing-return defense formula <code>DEF / (DEF + 180 + 18·L)</code></li>
+            </ul>
+            <div class="card-foot"><a href="https://github.com/waterdolphinkiller/the-seed/blob/main/systems/CORE_MECHANICS_SPEC.md" rel="noopener">CORE_MECHANICS_SPEC.md ↗</a></div>
+          </article>
+
+          <article class="card emerald">
+            <span class="card-kicker">05 · SEED NEXUS v1.0</span>
+            <h3>Lossless Cross-World Avatar Protocol</h3>
+            <p>Translates muscle-memory proficiencies (<code>0–1000</code>) across genres while vaulting local currencies and exclusive items so connected worlds keep balanced economies.</p>
+            <ul>
+              <li>Includes provisional <code>social_crafting_v1</code> profile RFC</li>
+              <li>Suspends arcane skills automatically inside zero-magic worlds</li>
+              <li>Deterministic SHA-256 <code>integrity_hash</code> per packet</li>
+            </ul>
+            <div class="card-foot"><a href="https://github.com/waterdolphinkiller/the-seed/blob/main/nexus/NEXUS_PROTOCOL.md" rel="noopener">NEXUS_PROTOCOL.md ↗</a></div>
+          </article>
+
+          <article class="card cyan">
+            <span class="card-kicker">06 · CLEAN IP &amp; 3-OS CI</span>
+            <h3>Automated IP Firewall &amp; Matrix CI</h3>
+            <p>Every push and PR executes tests across Ubuntu, macOS, and Windows (Python 3.11 &amp; 3.x), plus Docker build and live HTTP MCP verification.</p>
+            <ul>
+              <li>Regex trademark scanner covers 9 core directories</li>
+              <li>NPC knowledge-boundary sampling probe (<code>boundary_probe.py</code>)</li>
+              <li>Automated bot syncs telemetry, RFC PRs, and <code>llms.txt</code></li>
+            </ul>
+            <div class="card-foot"><a href="https://github.com/waterdolphinkiller/the-seed/blob/main/.github/workflows/validate.yml" rel="noopener">validate.yml ↗</a></div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="nexus" aria-labelledby="nexus-heading">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">INTERACTIVE PROTOCOL PREVIEW // SEED NEXUS v1.0</span>
+          <h2 id="nexus-heading">Try the Seed Nexus Cross-World Converter</h2>
+          <p>Client-side simulation following exact ratios from <code>nexus/NEXUS_PROTOCOL.md</code> and <code>seed/profiles/social_crafting_v1.yaml</code>, including a real Web Crypto SHA-256 digest preview.</p>
+        </div>
+        <div class="nexus-sim">
+          <div class="sim-controls">
+            <label for="nexus-target-select">Origin: Zero-Magic Vertical Tower → Destination Ruleset</label>
+            <select id="nexus-target-select" class="sim-select">
+              <option value="ballistic_frontier">Ballistic Frontier (Sci-Fi · energy_blade 85%)</option>
+              <option value="winged_fantasy">Winged Fantasy Realm (direct 100%)</option>
+              <option value="social_crafting_v1">Townplace Archipelago (social_crafting_v1 · 85%)</option>
+            </select>
+            <div id="nexus-skill-rows" aria-live="polite"></div>
+          </div>
+          <div>
+            <pre id="nexus-packet-json" class="sim-json" aria-label="Converted JSON packet preview"></pre>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="ecosystem" aria-labelledby="eco-heading">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">POWERED BY THE SEED // EXTERNAL ECOSYSTEM</span>
+          <h2 id="eco-heading">Registered World-Packs &amp; Architect Passports</h2>
+        </div>
+        <div class="grid-2" style="margin-bottom:24px;">
+          <article class="card gold">
+            <span class="card-kicker">WORLD-PACK #001 · ACTIVE</span>
+            <h3>Floating 100-Floor Steel Tower (sao-100-floors)</h3>
+            <p>Non-commercial community co-creation action RPG with 28 browser-playable floors (26 WebGL 3D + 2 2D prototypes).</p>
+            <!-- BOT:START:ECO_001 -->
+<span class="feed-meta">Stars: 231 · Last push: 2026-12-20</span>
+<!-- BOT:END:ECO_001 -->
+            <div class="card-foot">
+              <a href="https://github.com/waterdolphinkiller/sao-100-floors" rel="noopener">Repository ↗</a> ·
+              <a href="https://waterdolphinkiller.github.io/sao-100-floors/" rel="noopener">3D Observatory ↗</a>
+            </div>
+          </article>
+          <article class="card cyan">
+            <span class="card-kicker">WORLD-PACK #002 · ACTIVE</span>
+            <h3>Townplace Urban Fantasy (kttcat/ProjectGO)</h3>
+            <p>Archipelago social-crafting settlement and forkable city base defining the <code>social_crafting_v1</code> conversion profile.</p>
+            <!-- BOT:START:ECO_002 -->
+<span class="feed-meta">Stars: 1 · Last push: 2026-12-20</span>
+<!-- BOT:END:ECO_002 -->
+            <div class="card-foot">
+              <a href="https://github.com/kttcat/ProjectGO" rel="noopener">Repository ↗</a> ·
+              <a href="https://kttcat.github.io/ProjectGO/townplace/" rel="noopener">Townplace ↗</a> ·
+              <a href="https://kttcat.github.io/ProjectGO/tst/" rel="noopener">TST Demo ↗</a>
+            </div>
+          </article>
+        </div>
+        <div class="passport-grid">
+          <a class="passport-link" href="https://github.com/waterdolphinkiller/the-seed/blob/main/ARCHITECTS_OF_THE_SEED.md" rel="noopener">
+            <img src="../cards/waterdolphinkiller.svg" alt="The Seed Nexus Passport for @waterdolphinkiller" width="720" height="250" loading="lazy">
+          </a>
+          <a class="passport-link" href="https://github.com/waterdolphinkiller/the-seed/blob/main/ARCHITECTS_OF_THE_SEED.md" rel="noopener">
+            <img src="../cards/HentaiP.svg" alt="The Seed Nexus Passport for @HentaiP" width="720" height="250" loading="lazy">
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="roadmap" aria-labelledby="roadmap-heading">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">OPEN ROADMAP &amp; RFC PIPELINE // 2026–2027</span>
+          <h2 id="roadmap-heading">Roadmap, Open RFCs &amp; Recent Commits</h2>
+        </div>
+        <div class="table-wrap" style="margin-bottom:24px;">
+          <table>
+            <thead>
+              <tr><th>Phase</th><th>Focus</th><th>Key Milestones</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><code>Phase 0</code></td><td>Core Bootstrap</td><td>Decoupled architecture, Kernel/Nexus schemas, Web3D trio, 11 templates, World #001 (✅ Done)</td></tr>
+              <tr><td><code>Phase 1</code></td><td>Nexus &amp; AI Tooling</td><td>11-pkg Python SDK, MCP/Docker server, kernel skill (✅ Shipped); <code>world-shell.js</code> &amp; Web UI converter (🚧 In progress)</td></tr>
+              <tr><td><code>Phase 2</code></td><td>Next-Gen Web3D</td><td>Three.js WebGPU + TSL, Rapier3D Rust/WASM physics, SparkJS <code>.spz</code> Gaussian Splatting, Seed-Net WebRTC</td></tr>
+              <tr><td><code>Phase 3</code></td><td>Full-Sensory HAL</td><td>Sensory Output Adapter (XR / haptics / spatial audio) &amp; federated Seed Nexus registry</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <h3 style="margin:0 0 12px;font-size:1.05rem;">Open RFC Pull Requests (Bot-Synced)</h3>
+        <!-- BOT:START:RFC_LIST -->
+<ul class="feed-list">
+  <li class="feed-item"><a href="https://github.com/waterdolphinkiller/the-seed/pull/10" rel="noopener">#10 RFC-0004｜玩家 API（seed-server /play）</a><span class="feed-meta">DRAFT · @HentaiP · 2026-12-20</span></li>
+  <li class="feed-item"><a href="https://github.com/waterdolphinkiller/the-seed/pull/9" rel="noopener">#9 RFC-0003｜多人共用世界</a><span class="feed-meta">DRAFT · @HentaiP · 2026-12-20</span></li>
+  <li class="feed-item"><a href="https://github.com/waterdolphinkiller/the-seed/pull/8" rel="noopener">#8 RFC-0002｜跨區存檔與共用旗標</a><span class="feed-meta">DRAFT · @HentaiP · 2026-12-20</span></li>
+  <li class="feed-item"><a href="https://github.com/waterdolphinkiller/the-seed/pull/6" rel="noopener">#6 RFC-0001｜角色骨架與動畫格式（Humanoid / VRMA）</a><span class="feed-meta">DRAFT · @CyberNovaPixelPulse · 2026-12-20</span></li>
+</ul>
+<!-- BOT:END:RFC_LIST -->
+        <h3 style="margin:26px 0 12px;font-size:1.05rem;">Recent Commits on <code>main</code> (Bot-Synced · <a href="../feed.xml">Atom Feed</a>)</h3>
+        <!-- BOT:START:COMMIT_LIST -->
+<ul class="feed-list">
+  <li class="feed-item"><a href="https://github.com/waterdolphinkiller/the-seed/commit/64cd7eb" rel="noopener"><code>64cd7eb</code> docs(techniques): Web3D 世界包效能與環境技法筆記 v0.1 (#11)</a><span class="feed-meta">@kttcat · 2026-12-19</span></li>
+  <li class="feed-item"><a href="https://github.com/waterdolphinkiller/the-seed/commit/b1a9a9b" rel="noopener"><code>b1a9a9b</code> docs: 文句整理＋repo map／SDK 事實更新 (#7)</a><span class="feed-meta">@HentaiP · 2026-12-17</span></li>
+  <li class="feed-item"><a href="https://github.com/waterdolphinkiller/the-seed/commit/74c591b" rel="noopener"><code>74c591b</code> feat(sdk): cross-platform Python SDK (theseed) and Docker server (#5)</a><span class="feed-meta">@HentaiP · 2026-12-16</span></li>
+  <li class="feed-item"><a href="https://github.com/waterdolphinkiller/the-seed/commit/374e858" rel="noopener"><code>374e858</code> Merge pull request #4 from kttcat/conversion-social-crafting-v1</a><span class="feed-meta">@waterdolphin · 2026-12-15</span></li>
+  <li class="feed-item"><a href="https://github.com/waterdolphinkiller/the-seed/commit/62ce469" rel="noopener"><code>62ce469</code> feat(profiles): add social_crafting_v1 conversion profile RFC</a><span class="feed-meta">@kttcat · 2026-12-15</span></li>
+  <li class="feed-item"><a href="https://github.com/waterdolphinkiller/the-seed/commit/f2f8bf1" rel="noopener"><code>f2f8bf1</code> Merge pull request #3 from kttcat/ecosystem-townplace-002</a><span class="feed-meta">@waterdolphin · 2026-12-15</span></li>
+  <li class="feed-item"><a href="https://github.com/waterdolphinkiller/the-seed/commit/6d53180" rel="noopener"><code>6d53180</code> 🌱 [ECOSYSTEM] 登記 World-Pack #002：Townplace（都市奇幻）</a><span class="feed-meta">@kttcat · 2026-12-14</span></li>
+  <li class="feed-item"><a href="https://github.com/waterdolphinkiller/the-seed/commit/9323b84" rel="noopener"><code>9323b84</code> docs: add official Discord developer community invite across READMEs</a><span class="feed-meta">@waterdolphin · 2026-12-14</span></li>
+</ul>
+<!-- BOT:END:COMMIT_LIST -->
+      </div>
+    </section>
+
+    <section class="section" id="quickstart" aria-labelledby="qs-heading">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">5-MINUTE QUICKSTART // ZERO LOCK-IN</span>
+          <h2 id="qs-heading">Validate, Convert, or Start an MCP Server</h2>
+        </div>
+        <div data-tabs>
+          <div class="tabs" role="tablist" aria-label="Quickstart tabs">
+            <button class="tab-btn" role="tab" aria-selected="true" aria-controls="tab-core" type="button">Core &amp; Seed Nexus</button>
+            <button class="tab-btn" role="tab" aria-selected="false" aria-controls="tab-sdk" type="button">Python SDK &amp; MCP</button>
+            <button class="tab-btn" role="tab" aria-selected="false" aria-controls="tab-docker" type="button">Docker Server</button>
+          </div>
+          <div id="tab-core" class="code-box" role="tabpanel">
+            <button class="copy-btn" type="button" data-copy-target="code-core" data-copied-label="COPIED">COPY</button>
+            <pre id="code-core">git clone https://github.com/waterdolphinkiller/the-seed.git
+cd the-seed
+
+python scripts/validate_world.py
+python scripts/nexus_convert.py --test
+python scripts/nexus_convert.py --demo</pre>
+          </div>
+          <div id="tab-sdk" class="code-box" role="tabpanel" hidden>
+            <button class="copy-btn" type="button" data-copy-target="code-sdk" data-copied-label="COPIED">COPY</button>
+            <pre id="code-sdk"># Linux / macOS (Windows: sdk\python\dev-install.ps1)
+sdk/python/dev-install.sh
+
+seed validate kernel/runtime/examples/mistweir/zones/zone-001 --pack-root kernel/runtime/examples/mistweir
+seed audit kernel/runtime/examples/mistweir --strict
+seed-mcp --root kernel/runtime/examples/mistweir</pre>
+          </div>
+          <div id="tab-docker" class="code-box" role="tabpanel" hidden>
+            <button class="copy-btn" type="button" data-copy-target="code-docker" data-copied-label="COPIED">COPY</button>
+            <pre id="code-docker"># Linux (macOS: server/run_mac.sh · Windows: server/run_windows.ps1)
+server/run_linux.sh &lt;packs_dir&gt; &lt;config_dir&gt; &lt;data_dir&gt;</pre>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="faq" aria-labelledby="faq-heading">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">FAQ // ANSWER ENGINE &amp; DEVELOPER CLARITY</span>
+          <h2 id="faq-heading">Frequently Asked Questions</h2>
+        </div>
+        <div class="faq-list">
+          <details class="faq-item" open>
+            <summary>What is The Seed, and how is it different from a typical game engine?</summary>
+            <p>The Seed is a 100% trademark-free open-source virtual world kernel that decouples reusable specifications — a five-sense physics bus, telegraphed combat frames, cross-world avatar conversion, an 11-package Python SDK, MCP/Docker servers, and Web3D PBR modules — from independent World-Packs. Communities fork or reference the core without rebuilding infrastructure or getting locked to a single IP.</p>
+          </details>
+          <details class="faq-item">
+            <summary>How does Seed Nexus prevent power creep and hyperinflation across worlds?</summary>
+            <p>Seed Nexus Protocol v1.0 transfers identity and weighted muscle-memory proficiencies (0–1000 scale) while strictly stripping and vaulting local currencies and world-exclusive artifacts under origin_vault_ref. Incompatible magic skills are suspended rather than deleted, and every packet carries a deterministic SHA-256 integrity_hash for reversible round-trips.</p>
+          </details>
+          <details class="faq-item">
+            <summary>How can AI coding agents safely author valid zones with The Seed?</summary>
+            <p>Via seed-mcp (offline JSON-RPC 2.0 stdio MCP server) and seed-server (Docker HTTP), agents read schemas and templates and call validate_zone_files inside a private scratch directory before writing to disk. The repo also ships kernel/skills/the-seed-kernel/SKILL.md and 10 reference specs verified against code.</p>
+          </details>
+          <details class="faq-item">
+            <summary>What license covers The Seed and how does the IP firewall work?</summary>
+            <p>Engine code, protocols, schemas, SDK, server, scripts, and tests are licensed under MIT. Worldbuilding templates and core markdown specs in templates/, kernel/*.md, and nexus/*.md are additionally available under CC BY-SA 4.0 per LICENSE. Automated CI scans 9 core directories to keep third-party trademarks out of the core repository.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div>
+        <strong style="color:var(--text-main);font-family:var(--mono);">THE SEED</strong> — Open-Source Virtual World Kernel · MIT / CC BY-SA 4.0<br>
+        <span>100% original, trademark-free core · Independent external World-Packs maintain their own compliance.</span>
+      </div>
+      <div class="footer-links">
+        <a href="../llms.txt">llms.txt</a>
+        <a href="../llms-full.txt">llms-full.txt</a>
+        <a href="./index.md">index.md</a>
+        <a href="../sitemap.xml">sitemap.xml</a>
+        <a href="../robots.txt">robots.txt</a>
+        <a href="../feed.xml">feed.xml</a>
+        <a href="../data/telemetry.json">telemetry.json</a>
+        <a href="https://github.com/waterdolphinkiller/the-seed" rel="noopener">GitHub</a>
+        <a href="https://discord.gg/B5aDevWKFs" rel="noopener">Discord</a>
+      </div>
+    </div>
+  </footer>
+
+  <script type="module" src="../assets/app.js"></script>
+</body>
+</html>

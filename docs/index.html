@@ -1,0 +1,640 @@
+<!DOCTYPE html>
+<html lang="zh-Hant" data-lang="zh" data-base-prefix="./">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>The Seed — 開源虛擬世界核心引擎｜Python SDK、MCP、Web3D PBR 與跨世界 Seed Nexus</title>
+  <meta name="description" content="The Seed 是一套 100% 零第三方商標的開源虛擬世界核心引擎（MIT / CC BY-SA 4.0），將自治世界內核、11 套件 Python SDK（theseed）、MCP/Docker 伺服器、Web3D PBR 執行時與 Seed Nexus 跨世界化身轉換協議，與獨立社群世界包完全解耦。">
+  <meta name="keywords" content="The Seed, 開源虛擬世界引擎, virtual world kernel, Seed Nexus, Python SDK, MCP server, Web3D PBR, GPU auto-skinning, Three.js, WebGPU, 五感物理總線, world-pack">
+  <meta name="author" content="The Seed Open-Source Contributors">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+  <meta name="theme-color" content="#08141a">
+
+  <link rel="canonical" href="https://waterdolphinkiller.github.io/the-seed/">
+  <link rel="alternate" hreflang="zh-Hant" href="https://waterdolphinkiller.github.io/the-seed/">
+  <link rel="alternate" hreflang="en" href="https://waterdolphinkiller.github.io/the-seed/en/">
+  <link rel="alternate" hreflang="ja" href="https://waterdolphinkiller.github.io/the-seed/ja/">
+  <link rel="alternate" hreflang="x-default" href="https://waterdolphinkiller.github.io/the-seed/">
+
+  <link rel="describedby" href="https://waterdolphinkiller.github.io/the-seed/llms.txt" type="text/markdown">
+  <link rel="alternate" type="text/markdown" href="https://waterdolphinkiller.github.io/the-seed/index.md" title="The Seed Markdown Summary">
+  <link rel="alternate" type="application/atom+xml" href="https://waterdolphinkiller.github.io/the-seed/feed.xml" title="The Seed Live Pulse Feed">
+
+  <link rel="icon" type="image/svg+xml" href="./assets/favicon.svg">
+  <link rel="stylesheet" href="./assets/styles.css">
+
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="The Seed">
+  <meta property="og:title" content="The Seed — 開源虛擬世界核心引擎（Autonomous Virtual World Kernel）">
+  <meta property="og:description" content="零第三方商標、核心引擎與獨立世界包完全解耦。內含 11 套件 Python SDK、MCP/Docker 伺服器、GPU 9 骨骼自動綁骨 Web3D PBR 執行時與 Seed Nexus 跨世界角色轉換協議。">
+  <meta property="og:url" content="https://waterdolphinkiller.github.io/the-seed/">
+  <meta property="og:image" content="https://waterdolphinkiller.github.io/the-seed/assets/og-card.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="The Seed — Open-Source Virtual World Kernel">
+  <meta property="og:locale" content="zh_TW">
+  <meta property="og:locale:alternate" content="en_US">
+  <meta property="og:locale:alternate" content="ja_JP">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="The Seed — 開源虛擬世界核心引擎">
+  <meta name="twitter:description" content="Decoupled Virtual World Kernel • 11-Package Python SDK • MCP/Docker • Web3D PBR • Seed Nexus v1.0">
+  <meta name="twitter:image" content="https://waterdolphinkiller.github.io/the-seed/assets/og-card.png">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebSite",
+        "@id": "https://waterdolphinkiller.github.io/the-seed/#website",
+        "url": "https://waterdolphinkiller.github.io/the-seed/",
+        "name": "The Seed — Open-Source Virtual World Kernel",
+        "description": "Free, open-source, trademark-free virtual world kernel with a 11-package Python SDK, MCP/Docker server, Web3D PBR runtime, and Seed Nexus cross-world avatar conversion protocol.",
+        "inLanguage": ["zh-Hant", "en", "ja"],
+        "publisher": { "@id": "https://waterdolphinkiller.github.io/the-seed/#org" }
+      },
+      {
+        "@type": "Organization",
+        "@id": "https://waterdolphinkiller.github.io/the-seed/#org",
+        "name": "The Seed Open-Source Contributors",
+        "url": "https://github.com/waterdolphinkiller/the-seed",
+        "logo": "https://waterdolphinkiller.github.io/the-seed/assets/favicon.svg",
+        "sameAs": [
+          "https://github.com/waterdolphinkiller/the-seed",
+          "https://discord.gg/B5aDevWKFs"
+        ]
+      },
+      {
+        "@type": "WebPage",
+        "@id": "https://waterdolphinkiller.github.io/the-seed/#webpage",
+        "url": "https://waterdolphinkiller.github.io/the-seed/",
+        "name": "The Seed — 開源虛擬世界核心引擎",
+        "isPartOf": { "@id": "https://waterdolphinkiller.github.io/the-seed/#website" },
+        "about": { "@id": "https://waterdolphinkiller.github.io/the-seed/#software" },
+        "inLanguage": "zh-Hant",
+        "datePublished": "2026-12-14",
+        "dateModified": "2026-12-19",
+        "primaryImageOfPage": "https://waterdolphinkiller.github.io/the-seed/assets/og-card.png"
+      },
+      {
+        "@type": "SoftwareSourceCode",
+        "@id": "https://waterdolphinkiller.github.io/the-seed/#source",
+        "name": "The Seed",
+        "codeRepository": "https://github.com/waterdolphinkiller/the-seed",
+        "url": "https://waterdolphinkiller.github.io/the-seed/",
+        "version": "0.1.0",
+        "license": "https://opensource.org/licenses/MIT",
+        "programmingLanguage": ["Python", "JavaScript", "GLSL", "YAML", "JSON"],
+        "runtimePlatform": ["Python 3.11+", "WebGL2 / Three.js", "Docker", "MCP (Model Context Protocol)"],
+        "author": { "@type": "Person", "name": "waterdolphinkiller", "url": "https://github.com/waterdolphinkiller" },
+        "contributor": [
+          { "@type": "Person", "name": "HentaiP", "url": "https://github.com/HentaiP" },
+          { "@type": "Person", "name": "kttcat", "url": "https://github.com/kttcat" }
+        ]
+      },
+      {
+        "@type": "SoftwareApplication",
+        "@id": "https://waterdolphinkiller.github.io/the-seed/#software",
+        "name": "The Seed — Virtual World Kernel & SDK",
+        "applicationCategory": "DeveloperApplication",
+        "operatingSystem": "Linux, macOS, Windows, Web Browser",
+        "softwareVersion": "0.1.0",
+        "url": "https://waterdolphinkiller.github.io/the-seed/",
+        "downloadUrl": "https://github.com/waterdolphinkiller/the-seed",
+        "license": "https://opensource.org/licenses/MIT",
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+        "featureList": [
+          "11-package Python SDK (theseed namespace, Python 3.11+)",
+          "Descriptor-pinned anti-symlink filesystem IO and strict JSON reply decoding",
+          "Offline JSON-RPC 2.0 MCP server (seed-mcp) and Docker HTTP server (seed-server)",
+          "Web3D Meshopt GLB loader with GPU 9-bone procedural auto-skinning",
+          "Zero-lag world-space PBR weathering and optical polygon shatter VFX",
+          "Five-sense physics bus (sensory-bus.schema.yaml) and telegraphed action combat frames",
+          "Seed Nexus Protocol v1.0 cross-world character conversion with SHA-256 integrity hash"
+        ]
+      },
+      {
+        "@type": "BreadcrumbList",
+        "@id": "https://waterdolphinkiller.github.io/the-seed/#breadcrumb",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "The Seed", "item": "https://waterdolphinkiller.github.io/the-seed/" }
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "@id": "https://waterdolphinkiller.github.io/the-seed/#faq",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "The Seed 是什麼？它與一般遊戲引擎有何不同？",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "The Seed 是一套 100% 無第三方商標的開源虛擬世界核心引擎，將通用規範（五感物理總線、動作戰鬥幀數、跨世界化身轉換協議、11 套件 Python SDK、MCP/Docker 伺服器與 Web3D PBR 模組）與特定世界觀的世界包（World-Packs）完全解耦。任何社群都能 Fork 核心並在獨立倉庫打造自己的世界，而不用重造底層輪子或陷入版權綁定。"
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Seed Nexus 跨世界角色轉換如何避免數值崩壞與經濟通膨？",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Seed Nexus Protocol v1.0 只轉移角色身分與經過權重換算的熟練度（0–1000 刻度），同時嚴格剝離並安全封存原世界的本地貨幣與專屬傳奇裝備（origin_vault_ref），並依照目標世界的魔法與物理規則暫停不相容技能。所有轉換封包都附帶 SHA-256 integrity_hash，確保可逆且防竄改。"
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "AI 代理（LLM / Coding Agent）如何直接協作建立合規的世界區域？",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "透過內建的 seed-mcp（離線 JSON-RPC 2.0 stdio MCP 伺服器）與 Docker 版 seed-server，AI 代理可以直接讀取規格與範本，並呼叫 validate_zone_files 在私有暫存目錄先驗證新區域再落地寫入。倉庫也內附 kernel/skills/the-seed-kernel/SKILL.md 與 10 份參考文件，確保代理遵循引擎不變量。"
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "The Seed 的授權方式與版權防火牆如何運作？",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "程式碼、協議、Schema、SDK、伺服器、腳本與測試採 MIT License（免費商用與非商用）；templates/、kernel/*.md 與 nexus/*.md 依 LICENSE 額外提供 CC BY-SA 4.0。CI 中的 validate_world.py 會自動掃描 9 個核心目錄以阻擋第三方商標詞彙，所有同人或衍生世界包均獨立託管於外部倉庫。"
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "需要什麼環境才能開始使用？",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "基礎驗證與 Seed Nexus CLI 只需零依賴的 Python 標準庫；Python SDK（11 個 theseed 套件）與 seed-mcp 需要 Python 3.11+ 與 PyYAML；Web3D 執行時模組為標準瀏覽器 ES Modules，其中 dive-login.js 與 optical-vfx.js 更完全零依賴，開箱即用。"
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main">跳至主要內容</a>
+
+  <header class="hud-header">
+    <div class="container hud-nav">
+      <a class="brand" href="./" aria-label="The Seed Home">
+        <img src="./assets/favicon.svg" alt="" width="28" height="28">
+        <span>THE SEED // KERNEL</span>
+      </a>
+      <nav class="nav-links" aria-label="主導覽">
+        <a href="#vision">核心願景</a>
+        <a href="#tech">前沿技術</a>
+        <a href="#nexus">Seed Nexus</a>
+        <a href="#ecosystem">生態世界</a>
+        <a href="#quickstart">快速上手</a>
+        <a href="#faq">FAQ</a>
+      </nav>
+      <div class="nav-actions">
+        <div class="lang-switch" aria-label="語言切換">
+          <span class="active">繁中</span>
+          <a href="./en/" hreflang="en">EN</a>
+          <a href="./ja/" hreflang="ja">JA</a>
+        </div>
+        <a class="nav-gh" href="https://github.com/waterdolphinkiller/the-seed" rel="noopener">GitHub ↗</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- Hero -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <div class="telemetry-pill">
+            <span class="pulse-dot" aria-hidden="true"></span>
+            <span>AUTONOMOUS WORLD KERNEL v0.1.0</span>
+            <!-- BOT:START:PILL_DATE -->
+<span>HEAD <code data-metric="head_sha">64cd7eb</code> · 2026-12-19</span>
+<!-- BOT:END:PILL_DATE -->
+          </div>
+          <h1>種下一顆 <span class="accent">無版權圍牆</span> 的開源虛擬世界核心</h1>
+          <p class="lead-quote">
+            <strong>The Seed</strong> 是一套 100% 原創、零第三方商標的開源虛擬世界核心引擎（MIT / CC BY-SA 4.0）：把自治世界內核、11 套件 Python SDK、MCP/Docker 伺服器、Web3D PBR 執行時與 <strong>Seed Nexus</strong> 跨世界化身轉換協議，從特定世界觀中徹底解放。
+          </p>
+          <div class="hero-badges">
+            <span class="badge emerald">MIT + CC BY-SA 4.0</span>
+            <span class="badge gold">100% Trademark-Free</span>
+            <span class="badge cyan">Python 3.11+ SDK (11 pkgs)</span>
+            <span class="badge">MCP / Docker</span>
+            <span class="badge">Web3D PBR / GLSL</span>
+            <span class="badge">Seed Nexus v1.0</span>
+          </div>
+          <div class="cta-row">
+            <button class="btn btn-dive" type="button" data-launch-dive>✦ 啟動五感潛行登入預覽（dive-login.js）</button>
+            <a class="btn btn-primary" href="#quickstart">5 分鐘快速上手</a>
+            <a class="btn btn-ghost" href="https://github.com/waterdolphinkiller/the-seed" rel="noopener">瀏覽源碼倉庫</a>
+          </div>
+          <div class="hero-sublinks">
+            <a href="./llms.txt">llms.txt v2.1</a>
+            <a href="./llms-full.txt">llms-full.txt</a>
+            <a href="./MCP.md">MCP 規範</a>
+            <a href="./techniques/web3d-world-pack-techniques.md">Web3D 技法筆記</a>
+            <a href="./feed.xml">Atom 動態</a>
+            <a href="https://discord.gg/B5aDevWKFs" rel="noopener">Discord 社群</a>
+          </div>
+        </div>
+
+        <div class="core-stage" aria-label="The Seed Sacred Geometric Core">
+          <svg class="seed-core-svg" viewBox="0 0 360 360" role="img" aria-label="The Seed 幾何核心圖徽">
+            <defs>
+              <radialGradient id="coreGlow" cx="50%" cy="50%" r="50%">
+                <stop offset="0%" stop-color="#2ee6a6" stop-opacity="0.38"/>
+                <stop offset="55%" stop-color="#3fe0ff" stop-opacity="0.14"/>
+                <stop offset="100%" stop-color="#050d12" stop-opacity="0"/>
+              </radialGradient>
+            </defs>
+            <circle cx="180" cy="180" r="158" fill="url(#coreGlow)"/>
+            <g class="spin-slow">
+              <circle cx="180" cy="180" r="142" fill="none" stroke="#3fe0ff" stroke-opacity="0.22" stroke-width="1.2" stroke-dasharray="10 8"/>
+              <circle cx="180" cy="38" r="4" fill="#3fe0ff"/>
+              <circle cx="303" cy="251" r="4" fill="#f5c451"/>
+              <circle cx="57" cy="251" r="4" fill="#2ee6a6"/>
+            </g>
+            <g class="spin-rev">
+              <circle cx="180" cy="180" r="112" fill="none" stroke="#f5c451" stroke-opacity="0.36" stroke-width="1.6" stroke-dasharray="6 6"/>
+              <polygon points="180,82 265,131 265,229 180,278 95,229 95,131" fill="rgba(46,230,166,0.06)" stroke="#f5c451" stroke-width="2"/>
+            </g>
+            <circle cx="180" cy="180" r="82" fill="none" stroke="#2ee6a6" stroke-opacity="0.58" stroke-width="1.6"/>
+            <polygon points="180,126 227,180 180,234 133,180" fill="rgba(63,224,255,0.16)" stroke="#2ee6a6" stroke-width="2"/>
+            <circle cx="180" cy="180" r="10" fill="#f5c451"/>
+          </svg>
+        </div>
+      </div>
+    </section>
+
+    <!-- Live Telemetry Strip -->
+    <section class="section" aria-labelledby="telemetry-heading">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">LIVE REPOSITORY TELEMETRY // BOT-SYNCED</span>
+          <h2 id="telemetry-heading">即時倉庫遙測與架構規模</h2>
+          <p>以下數據由 GitHub Actions Bot 每日及每次合併至 <code>main</code> 時自動抓取並靜態預渲染進 HTML，確保人類開發者、Googlebot 與 AI 搜尋引擎讀到的都是最新真實指標（僅在內容真實變更時更新 <code>lastmod</code>）。</p>
+        </div>
+        <!-- BOT:START:KPI_STRIP -->
+<div class="kpi-grid">
+  <div class="kpi-card gold"><span class="kpi-label">GitHub Stars</span><span class="kpi-val" data-metric="stars">1</span><span class="kpi-note">即時遙測</span></div>
+  <div class="kpi-card"><span class="kpi-label">Python SDK</span><span class="kpi-val">11</span><span class="kpi-note">theseed 命名空間套件</span></div>
+  <div class="kpi-card cyan"><span class="kpi-label">SDK / 黃金測試</span><span class="kpi-val">19 / 10</span><span class="kpi-note">套測試 / 黃金回合</span></div>
+  <div class="kpi-card"><span class="kpi-label">標準模板</span><span class="kpi-val">11</span><span class="kpi-note">10 核心 + 1 搭檔</span></div>
+  <div class="kpi-card cyan"><span class="kpi-label">開放 RFC PR</span><span class="kpi-val" data-metric="open_prs">4</span><span class="kpi-note">社群草案討論中</span></div>
+  <div class="kpi-card gold"><span class="kpi-label">認證生態世界</span><span class="kpi-val">2</span><span class="kpi-note">外部獨立倉庫</span></div>
+</div>
+<!-- BOT:END:KPI_STRIP -->
+        <div class="bot-meta">
+          <!-- BOT:START:BOT_META -->
+<span>SYNC: <code>2026-12-19</code> · COMMIT: <code>64cd7eb</code> · SOURCE: <code>cached-or-local</code> · HASH: <code>83186089ff1cd285</code></span>
+<!-- BOT:END:BOT_META -->
+          <a href="./data/telemetry.json">查看 telemetry.json ↗</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Vision & Existential Meaning -->
+    <section class="section" id="vision" aria-labelledby="vision-heading">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">WHY THE SEED EXISTS // DECOUPLED ARCHITECTURE</span>
+          <h2 id="vision-heading">存在的意義：終結「重造輪子」與「單一世界孤島」</h2>
+          <p>大型虛擬世界計畫總卡在兩個死結：每個團隊都得重複造同一套戰鬥公式、NPC 邊界守門、3D 載入器與任務格式；或者核心引擎和某個單一商業 IP 死綁在一起。<strong>The Seed</strong> 用雙層解耦架構一次解決這兩個問題。</p>
+        </div>
+        <div class="arch-diagram">
+          <article class="card emerald">
+            <span class="card-kicker">LAYER 1 · THE SEED CORE (MIT)</span>
+            <h3>純淨通用核心引擎倉庫</h3>
+            <p>本倉庫只保存 100% 原創、零第三方商標的基礎設施，讓任何個人、社群或工作室直接 Fork 或依賴使用：</p>
+            <ul>
+              <li>五感物理總線與預判動作戰鬥幀數 Schema</li>
+              <li>11 套件跨平台 Python SDK（<code>theseed</code>）與引擎不變量測試</li>
+              <li>離線 MCP 伺服器（<code>seed-mcp</code>）與 Docker HTTP 伺服器（<code>seed-server</code>）</li>
+              <li>瀏覽器 Web3D PBR 執行時與 10 核心＋1 搭檔世界開創模板</li>
+              <li>自動化 IP 防火牆（掃描 9 個核心目錄）</li>
+            </ul>
+          </article>
+          <div class="arch-bridge">
+            <strong style="font-size:0.9rem;letter-spacing:0.12em;">SEED NEXUS v1.0</strong>
+            <span style="margin:8px 0;color:var(--text-body);">⇄ 跨世界角色轉換協議<br>SHA-256 完整性校驗<br>熟練度映射 · 貨幣封存</span>
+            <a href="https://github.com/waterdolphinkiller/the-seed/blob/main/nexus/NEXUS_PROTOCOL.md" rel="noopener">協議規範 ↗</a>
+          </div>
+          <article class="card gold">
+            <span class="card-kicker">LAYER 2 · INDEPENDENT WORLD-PACKS</span>
+            <h3>去中心化社群獨立世界</h3>
+            <p>每一座世界都存活在自己的獨立 GitHub 倉庫裡，透過一份 <code>world-pack.yaml</code> 即可自由演化題材與規則：</p>
+            <ul>
+              <li>百層鋼鐵浮游城動作 RPG、都市奇幻群島、修仙界或科幻軌道站皆可</li>
+              <li>自由開關魔法（<code>magic_system: none</code>）或採用社交製作規則集</li>
+              <li>與核心倉維持嚴格法律與版權隔離，各自維護者承擔內容合規</li>
+              <li>支援玩家攜帶化身與熟練度跨世界往返，不被單一平台鎖死</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Frontier Technologies -->
+    <section class="section" id="tech" aria-labelledby="tech-heading">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">FRONTIER ENGINEERING STACK // VERIFIED IN REPO</span>
+          <h2 id="tech-heading">六大前沿技術支柱：把工程安全與 AI 協作做到核心層</h2>
+          <p>不只是概念白皮書——以下每一項核心技術都已落地於本倉庫並通過自動化測試與跨作業系統 CI 驗證。</p>
+        </div>
+        <div class="grid-3">
+          <article class="card emerald">
+            <span class="card-kicker">01 · PYTHON SDK (PEP 420)</span>
+            <h3>11 套件零框架依賴內核 SDK</h3>
+            <p>基於 Python 3.11+，只依賴標準函式庫與 PyYAML。<code>theseed.fs</code> 以描述符釘選根目錄並逐層採 <code>O_NOFOLLOW</code>（Windows 採 handle 釘選與 reparse point 拒收），杜絕符號連結逃逸與競態條件。</p>
+            <ul>
+              <li>單一嚴格 JSON 解碼器拒絕重複鍵，防範隱藏越權提案</li>
+              <li>19 套 SDK 測試、10 組黃金回合與 26 組舊版相容快照</li>
+              <li>每條規則皆記錄於 <code>INVARIANTS.md</code> 並鎖定單一檢查點</li>
+            </ul>
+            <div class="card-foot"><a href="https://github.com/waterdolphinkiller/the-seed/blob/main/sdk/python/INVARIANTS.md" rel="noopener">sdk/python/INVARIANTS.md ↗</a></div>
+          </article>
+
+          <article class="card cyan">
+            <span class="card-kicker">02 · MCP &amp; DOCKER RUNTIME</span>
+            <h3>AI 代理原生 MCP 介面與伺服器</h3>
+            <p>提供零 SDK 依賴的離線 JSON-RPC 2.0 stdio 伺服器（<code>seed-mcp</code>）與 Docker HTTP 版（<code>seed-server</code>），讓 LLM 代理能安全執行「讀取規格 → 暫存驗證 → 落地寫入」閉環。</p>
+            <ul>
+              <li><code>validate_zone_files</code> 於私有暫存目錄驗證後自動清除</li>
+              <li>隨附 <code>kernel/skills/the-seed-kernel/SKILL.md</code> 與 10 份參考規範</li>
+              <li>內建 Linux / macOS / Windows 三平台 Docker 啟動腳本</li>
+            </ul>
+            <div class="card-foot"><a href="./MCP.md">docs/MCP.md ↗</a></div>
+          </article>
+
+          <article class="card gold">
+            <span class="card-kicker">03 · WEB3D PBR &amp; VFX</span>
+            <h3>GPU 9 骨骼自動綁骨與世界空間著色</h3>
+            <p>免安裝瀏覽器即時 3D 模組（ES Modules）：自動將無骨骼 A-pose Meshopt <code>.glb</code> 轉為 9 骨骼 <code>THREE.SkinnedMesh</code>，不破壞 UV 即實現揮劍與步行動作。</p>
+            <ul>
+              <li><code>onBeforeCompile</code> 世界座標反重複風化＋接觸陰影（零額外 FBO）</li>
+              <li><code>optical-vfx.js</code> 閒置 0% CPU/GPU 多邊形消散點擊特效</li>
+              <li><code>dive-login.js</code> 零依賴五感校準與 Web Audio 結晶音效登入層</li>
+            </ul>
+            <div class="card-foot"><a href="./techniques/web3d-world-pack-techniques.md">Web3D 效能與環境技法筆記 v0.1 ↗</a></div>
+          </article>
+
+          <article class="card">
+            <span class="card-kicker">04 · FIVE-SENSE PHYSICS BUS</span>
+            <h3>全感官物理總線與預判動作戰鬥</h3>
+            <p>以 <code>sensory-bus.schema.yaml</code> 統一描述視覺（Rayleigh/Mie 濁度）、聽覺混響、觸溫濕風與嗅味參數——今天驅動 3D Shader 與 AI 敘事，未來直接對接 XR / 觸覺硬體。</p>
+            <ul>
+              <li><code>180–450 ms</code> 起手預兆 → 爆發 → 收招硬直動作幀數協議</li>
+              <li><code>Just Parry</code> 彈反與 <code>Switch</code> 仇恨輪換</li>
+              <li>邊際遞減防禦公式 <code>DEF / (DEF + 180 + 18·L)</code> 杜絕無敵崩壞</li>
+            </ul>
+            <div class="card-foot"><a href="https://github.com/waterdolphinkiller/the-seed/blob/main/systems/CORE_MECHANICS_SPEC.md" rel="noopener">CORE_MECHANICS_SPEC.md ↗</a></div>
+          </article>
+
+          <article class="card emerald">
+            <span class="card-kicker">05 · SEED NEXUS v1.0</span>
+            <h3>可逆、防通膨的跨世界角色轉換</h3>
+            <p>不複製未受限的原始數值，而是透過 <code>0–1000</code> 肌肉記憶熟練度矩陣映射技能，並隔離封存原世界貨幣與專屬裝備，讓獨立社群世界真正互聯而不破壞平衡。</p>
+            <ul>
+              <li>支援 <code>social_crafting_v1</code> 聚落製作轉換設定檔 RFC</li>
+              <li>禁用魔法的世界自動暫存奧術技能（絕不刪除）</li>
+              <li>每個輸出封包強制附帶 SHA-256 <code>integrity_hash</code></li>
+            </ul>
+            <div class="card-foot"><a href="https://github.com/waterdolphinkiller/the-seed/blob/main/nexus/NEXUS_PROTOCOL.md" rel="noopener">NEXUS_PROTOCOL.md ↗</a></div>
+          </article>
+
+          <article class="card cyan">
+            <span class="card-kicker">06 · CLEAN IP &amp; 3-OS CI</span>
+            <h3>自動化版權防火牆與跨平台驗證</h3>
+            <p>每一次 push 與 PR 都執行跨 Ubuntu、macOS、Windows（Python 3.11 與 3.x）的完整測試矩陣，加上獨立的 Docker 建置與 HTTP MCP 煙霧測試。</p>
+            <ul>
+              <li>正則商標掃描覆蓋 9 個核心目錄與 5 份根規範</li>
+              <li>嚴格的 NPC 知識邊界抽樣測試（<code>boundary_probe.py</code>）</li>
+              <li>GitHub Actions Bot 每日同步遙測、RFC 與 <code>llms.txt</code></li>
+            </ul>
+            <div class="card-foot"><a href="https://github.com/waterdolphinkiller/the-seed/blob/main/.github/workflows/validate.yml" rel="noopener">validate.yml CI 矩陣 ↗</a></div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Interactive Seed Nexus Converter Simulator -->
+    <section class="section" id="nexus" aria-labelledby="nexus-heading">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">INTERACTIVE PROTOCOL PREVIEW // SEED NEXUS v1.0</span>
+          <h2 id="nexus-heading">即時體驗：Seed Nexus 跨世界化身轉換預覽</h2>
+          <p>選擇目標世界類型，瀏覽器端直接依照 <code>nexus/NEXUS_PROTOCOL.md</code> 與 <code>seed/profiles/social_crafting_v1.yaml</code> 的真實轉換權重演算出轉換封包與 SHA-256 摘要。</p>
+        </div>
+        <div class="nexus-sim">
+          <div class="sim-controls">
+            <label for="nexus-target-select">來源：零魔法垂直浮游城 → 選擇目標世界規則集</label>
+            <select id="nexus-target-select" class="sim-select">
+              <option value="ballistic_frontier">科幻射擊邊境（Ballistic Frontier · energy_blade 85%）</option>
+              <option value="winged_fantasy">飛翔奇幻大陸（Winged Fantasy · direct 100%）</option>
+              <option value="social_crafting_v1">都市奇幻聚落（Townplace · social_crafting_v1 85%）</option>
+            </select>
+            <div id="nexus-skill-rows" aria-live="polite"></div>
+          </div>
+          <div>
+            <pre id="nexus-packet-json" class="sim-json" aria-label="轉換後 JSON 封包預覽"></pre>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Ecosystem & Architect Passports -->
+    <section class="section" id="ecosystem" aria-labelledby="eco-heading">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">POWERED BY THE SEED // EXTERNAL ECOSYSTEM</span>
+          <h2 id="eco-heading">已登錄生態世界與建築師榮譽通行證</h2>
+          <p>以下外部世界包皆為完全獨立的社群倉庫，各自擁有自己的世界觀、部署與治理；核心引擎貢獻者與世界創始人會獲發動態 SVG 通行證。</p>
+        </div>
+        <div class="grid-2" style="margin-bottom:24px;">
+          <article class="card gold">
+            <span class="card-kicker">WORLD-PACK #001 · ACTIVE</span>
+            <h3>百層浮游城動作 RPG（sao-100-floors）</h3>
+            <p>非商業同人共創百層鋼鐵浮游城：零魔法劍技、五感物理規格、已上線 28 座免安裝瀏覽器實機可玩樓層（26 座 3D WebGL + 2 座純 2D 原型）。</p>
+            <!-- BOT:START:ECO_001 -->
+<span class="feed-meta">Stars: 231 · 最近更新: 2026-12-20</span>
+<!-- BOT:END:ECO_001 -->
+            <div class="card-foot">
+              <a href="https://github.com/waterdolphinkiller/sao-100-floors" rel="noopener">GitHub 倉庫 ↗</a> ·
+              <a href="https://waterdolphinkiller.github.io/sao-100-floors/" rel="noopener">3D 觀測站 ↗</a>
+            </div>
+          </article>
+
+          <article class="card cyan">
+            <span class="card-kicker">WORLD-PACK #002 · ACTIVE</span>
+            <h3>Townplace 都市奇幻群島（kttcat/ProjectGO）</h3>
+            <p>Urban Fantasy 社交製作聚落與可 Fork 城市基底（尖沙咀示範城市），無懲罰失敗機制並定義 <code>social_crafting_v1</code> 跨世界轉換設定檔。</p>
+            <!-- BOT:START:ECO_002 -->
+<span class="feed-meta">Stars: 1 · 最近更新: 2026-12-20</span>
+<!-- BOT:END:ECO_002 -->
+            <div class="card-foot">
+              <a href="https://github.com/kttcat/ProjectGO" rel="noopener">GitHub 倉庫 ↗</a> ·
+              <a href="https://kttcat.github.io/ProjectGO/townplace/" rel="noopener">Townplace ↗</a> ·
+              <a href="https://kttcat.github.io/ProjectGO/tst/" rel="noopener">TST Demo ↗</a>
+            </div>
+          </article>
+        </div>
+
+        <div class="passport-grid">
+          <a class="passport-link" href="https://github.com/waterdolphinkiller/the-seed/blob/main/ARCHITECTS_OF_THE_SEED.md" rel="noopener">
+            <img src="./cards/waterdolphinkiller.svg" alt="The Seed Nexus Passport for @waterdolphinkiller" width="720" height="250" loading="lazy">
+          </a>
+          <a class="passport-link" href="https://github.com/waterdolphinkiller/the-seed/blob/main/ARCHITECTS_OF_THE_SEED.md" rel="noopener">
+            <img src="./cards/HentaiP.svg" alt="The Seed Nexus Passport for @HentaiP" width="720" height="250" loading="lazy">
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Roadmap & Open RFCs -->
+    <section class="section" id="roadmap" aria-labelledby="roadmap-heading">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">OPEN ROADMAP &amp; RFC PIPELINE // 2026–2027</span>
+          <h2 id="roadmap-heading">演進路線圖與進行中的開放 RFC 提案</h2>
+          <p><code>The Seed</code> 由社群開放 RFC 驅動：已完成 Phase 0 核心與 Phase 1 AI/MCP 介面，下一階段邁向 WebGPU/TSL、Rapier3D WASM、混合 3D Gaussian Splatting 與全感官硬體抽象層。</p>
+        </div>
+        <div class="table-wrap" style="margin-bottom:24px;">
+          <table>
+            <thead>
+              <tr><th>階段</th><th>目標</th><th>關鍵技術與狀態</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><code>Phase 0</code></td><td>核心種子誕生</td><td>雙倉分離架構、Kernel/Nexus Schema、Web3D 三模組、11 份模板、World #001（✅ 已完成）</td></tr>
+              <tr><td><code>Phase 1</code></td><td>多世界聯通與 AI 工具鏈</td><td>11 套件 Python SDK、MCP/Docker 伺服器與 kernel skill（✅ 已落地）；<code>world-shell.js</code>、Web UI 轉換器與跨倉庫校驗（🚧 進行中）</td></tr>
+              <tr><td><code>Phase 2</code></td><td>次世代 Web3D 引擎進化</td><td>Three.js WebGPU + TSL、Rapier3D Rust/WASM 物理、SparkJS <code>.spz</code> 混合高斯潑濺、Seed-Net WebRTC 多人連線</td></tr>
+              <tr><td><code>Phase 3</code></td><td>全感官硬體抽象層</td><td>Sensory Output Adapter（XR / 觸覺背心 / 空間音訊）與去中心化 Seed Nexus 聯邦註冊網</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3 style="margin:0 0 12px;font-size:1.05rem;">目前開放討論的 RFC Pull Requests（自動同步）</h3>
+        <!-- BOT:START:RFC_LIST -->
+<ul class="feed-list">
+  <li class="feed-item"><a href="https://github.com/waterdolphinkiller/the-seed/pull/10" rel="noopener">#10 RFC-0004｜玩家 API（seed-server /play）</a><span class="feed-meta">DRAFT · @HentaiP · 2026-12-20</span></li>
+  <li class="feed-item"><a href="https://github.com/waterdolphinkiller/the-seed/pull/9" rel="noopener">#9 RFC-0003｜多人共用世界</a><span class="feed-meta">DRAFT · @HentaiP · 2026-12-20</span></li>
+  <li class="feed-item"><a href="https://github.com/waterdolphinkiller/the-seed/pull/8" rel="noopener">#8 RFC-0002｜跨區存檔與共用旗標</a><span class="feed-meta">DRAFT · @HentaiP · 2026-12-20</span></li>
+  <li class="feed-item"><a href="https://github.com/waterdolphinkiller/the-seed/pull/6" rel="noopener">#6 RFC-0001｜角色骨架與動畫格式（Humanoid / VRMA）</a><span class="feed-meta">DRAFT · @CyberNovaPixelPulse · 2026-12-20</span></li>
+</ul>
+<!-- BOT:END:RFC_LIST -->
+
+        <h3 style="margin:26px 0 12px;font-size:1.05rem;">最新主分支提交紀錄（自動同步 · <a href="./feed.xml">Atom Feed</a>）</h3>
+        <!-- BOT:START:COMMIT_LIST -->
+<ul class="feed-list">
+  <li class="feed-item"><a href="https://github.com/waterdolphinkiller/the-seed/commit/64cd7eb" rel="noopener"><code>64cd7eb</code> docs(techniques): Web3D 世界包效能與環境技法筆記 v0.1 (#11)</a><span class="feed-meta">@kttcat · 2026-12-19</span></li>
+  <li class="feed-item"><a href="https://github.com/waterdolphinkiller/the-seed/commit/b1a9a9b" rel="noopener"><code>b1a9a9b</code> docs: 文句整理＋repo map／SDK 事實更新 (#7)</a><span class="feed-meta">@HentaiP · 2026-12-17</span></li>
+  <li class="feed-item"><a href="https://github.com/waterdolphinkiller/the-seed/commit/74c591b" rel="noopener"><code>74c591b</code> feat(sdk): cross-platform Python SDK (theseed) and Docker server (#5)</a><span class="feed-meta">@HentaiP · 2026-12-16</span></li>
+  <li class="feed-item"><a href="https://github.com/waterdolphinkiller/the-seed/commit/374e858" rel="noopener"><code>374e858</code> Merge pull request #4 from kttcat/conversion-social-crafting-v1</a><span class="feed-meta">@waterdolphin · 2026-12-15</span></li>
+  <li class="feed-item"><a href="https://github.com/waterdolphinkiller/the-seed/commit/62ce469" rel="noopener"><code>62ce469</code> feat(profiles): add social_crafting_v1 conversion profile RFC</a><span class="feed-meta">@kttcat · 2026-12-15</span></li>
+  <li class="feed-item"><a href="https://github.com/waterdolphinkiller/the-seed/commit/f2f8bf1" rel="noopener"><code>f2f8bf1</code> Merge pull request #3 from kttcat/ecosystem-townplace-002</a><span class="feed-meta">@waterdolphin · 2026-12-15</span></li>
+  <li class="feed-item"><a href="https://github.com/waterdolphinkiller/the-seed/commit/6d53180" rel="noopener"><code>6d53180</code> 🌱 [ECOSYSTEM] 登記 World-Pack #002：Townplace（都市奇幻）</a><span class="feed-meta">@kttcat · 2026-12-14</span></li>
+  <li class="feed-item"><a href="https://github.com/waterdolphinkiller/the-seed/commit/9323b84" rel="noopener"><code>9323b84</code> docs: add official Discord developer community invite across READMEs</a><span class="feed-meta">@waterdolphin · 2026-12-14</span></li>
+</ul>
+<!-- BOT:END:COMMIT_LIST -->
+      </div>
+    </section>
+
+    <!-- Quickstart -->
+    <section class="section" id="quickstart" aria-labelledby="qs-heading">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">5-MINUTE QUICKSTART // ZERO LOCK-IN</span>
+          <h2 id="qs-heading">立即在本地驗證、轉換角色或啟動 MCP 伺服器</h2>
+        </div>
+        <div data-tabs>
+          <div class="tabs" role="tablist" aria-label="快速上手指令分頁">
+            <button class="tab-btn" role="tab" aria-selected="true" aria-controls="tab-core" type="button">核心驗證 &amp; Seed Nexus</button>
+            <button class="tab-btn" role="tab" aria-selected="false" aria-controls="tab-sdk" type="button">Python SDK &amp; MCP</button>
+            <button class="tab-btn" role="tab" aria-selected="false" aria-controls="tab-docker" type="button">Docker Server</button>
+          </div>
+          <div id="tab-core" class="code-box" role="tabpanel">
+            <button class="copy-btn" type="button" data-copy-target="code-core" data-copied-label="已複製">COPY</button>
+            <pre id="code-core">git clone https://github.com/waterdolphinkiller/the-seed.git
+cd the-seed
+
+# 驗證核心架構、10 個核心模板與 IP 防火牆
+python scripts/validate_world.py
+
+# 執行 Seed Nexus 轉換自檢測試與跨題材示範
+python scripts/nexus_convert.py --test
+python scripts/nexus_convert.py --demo</pre>
+          </div>
+          <div id="tab-sdk" class="code-box" role="tabpanel" hidden>
+            <button class="copy-btn" type="button" data-copy-target="code-sdk" data-copied-label="已複製">COPY</button>
+            <pre id="code-sdk"># Linux / macOS（Windows 請執行 sdk\python\dev-install.ps1）
+sdk/python/dev-install.sh
+
+seed validate kernel/runtime/examples/mistweir/zones/zone-001 --pack-root kernel/runtime/examples/mistweir
+seed audit kernel/runtime/examples/mistweir --strict
+seed-mcp --root kernel/runtime/examples/mistweir</pre>
+          </div>
+          <div id="tab-docker" class="code-box" role="tabpanel" hidden>
+            <button class="copy-btn" type="button" data-copy-target="code-docker" data-copied-label="已複製">COPY</button>
+            <pre id="code-docker"># Linux（macOS：server/run_mac.sh · Windows：server/run_windows.ps1）
+server/run_linux.sh &lt;packs_dir&gt; &lt;config_dir&gt; &lt;data_dir&gt;</pre>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Visible FAQ for GEO/AEO & Human Clarity -->
+    <section class="section" id="faq" aria-labelledby="faq-heading">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">FAQ // ANSWER ENGINE &amp; DEVELOPER CLARITY</span>
+          <h2 id="faq-heading">常見問題解答</h2>
+          <p>所有問答皆直接呈現於頁面並與頁面內建的 <code>FAQPage</code> JSON-LD 結構化資料保持一致，便於開發者查閱與 AI 搜尋引擎準確引用。</p>
+        </div>
+        <div class="faq-list">
+          <details class="faq-item" open>
+            <summary>The Seed 是什麼？它與一般遊戲引擎有何不同？</summary>
+            <p>The Seed 是一套 100% 無第三方商標的開源虛擬世界核心引擎，將通用規範（五感物理總線、動作戰鬥幀數、跨世界化身轉換協議、11 套件 Python SDK、MCP/Docker 伺服器與 Web3D PBR 模組）與特定世界觀的世界包（World-Packs）完全解耦。任何社群都能 Fork 核心並在獨立倉庫打造自己的世界，而不用重造底層輪子或陷入版權綁定。</p>
+          </details>
+          <details class="faq-item">
+            <summary>Seed Nexus 跨世界角色轉換如何避免數值崩壞與經濟通膨？</summary>
+            <p>Seed Nexus Protocol v1.0 只轉移角色身分與經過權重換算的熟練度（0–1000 刻度），同時嚴格剝離並安全封存原世界的本地貨幣與專屬傳奇裝備（origin_vault_ref），並依照目標世界的魔法與物理規則暫停不相容技能。所有轉換封包都附帶 SHA-256 integrity_hash，確保可逆且防竄改。</p>
+          </details>
+          <details class="faq-item">
+            <summary>AI 代理（LLM / Coding Agent）如何直接協作建立合規的世界區域？</summary>
+            <p>透過內建的 seed-mcp（離線 JSON-RPC 2.0 stdio MCP 伺服器）與 Docker 版 seed-server，AI 代理可以直接讀取規格與範本，並呼叫 validate_zone_files 在私有暫存目錄先驗證新區域再落地寫入。倉庫也內附 kernel/skills/the-seed-kernel/SKILL.md 與 10 份參考文件，確保代理遵循引擎不變量。</p>
+          </details>
+          <details class="faq-item">
+            <summary>The Seed 的授權方式與版權防火牆如何運作？</summary>
+            <p>程式碼、協議、Schema、SDK、伺服器、腳本與測試採 MIT License（免費商用與非商用）；templates/、kernel/*.md 與 nexus/*.md 依 LICENSE 額外提供 CC BY-SA 4.0。CI 中的 validate_world.py 會自動掃描 9 個核心目錄以阻擋第三方商標詞彙，所有同人或衍生世界包均獨立託管於外部倉庫。</p>
+          </details>
+          <details class="faq-item">
+            <summary>需要什麼環境才能開始使用？</summary>
+            <p>基礎驗證與 Seed Nexus CLI 只需零依賴的 Python 標準庫；Python SDK（11 個 theseed 套件）與 seed-mcp 需要 Python 3.11+ 與 PyYAML；Web3D 執行時模組為標準瀏覽器 ES Modules，其中 dive-login.js 與 optical-vfx.js 更完全零依賴，開箱即用。</p>
+          </details>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div>
+        <strong style="color:var(--text-main);font-family:var(--mono);">THE SEED</strong> — Open-Source Virtual World Kernel · MIT / CC BY-SA 4.0<br>
+        <span>100% original, trademark-free core · Independent external World-Packs maintain their own compliance.</span>
+      </div>
+      <div class="footer-links">
+        <a href="./llms.txt">llms.txt</a>
+        <a href="./llms-full.txt">llms-full.txt</a>
+        <a href="./index.md">index.md</a>
+        <a href="./sitemap.xml">sitemap.xml</a>
+        <a href="./robots.txt">robots.txt</a>
+        <a href="./feed.xml">feed.xml</a>
+        <a href="./data/telemetry.json">telemetry.json</a>
+        <a href="https://github.com/waterdolphinkiller/the-seed" rel="noopener">GitHub</a>
+        <a href="https://discord.gg/B5aDevWKFs" rel="noopener">Discord</a>
+      </div>
+    </div>
+  </footer>
+
+  <script type="module" src="./assets/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,82 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" role="img" aria-label="The Seed — Open-Source Virtual World Kernel">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#061015"/>
+      <stop offset="55%" stop-color="#091B24"/>
+      <stop offset="100%" stop-color="#102935"/>
+    </linearGradient>
+    <linearGradient id="frame" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#F5C451"/>
+      <stop offset="50%" stop-color="#2EE6A6"/>
+      <stop offset="100%" stop-color="#3FE0FF"/>
+    </linearGradient>
+    <radialGradient id="glow1" cx="78%" cy="48%" r="36%">
+      <stop offset="0%" stop-color="#2EE6A6" stop-opacity="0.34"/>
+      <stop offset="55%" stop-color="#3FE0FF" stop-opacity="0.12"/>
+      <stop offset="100%" stop-color="#061015" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glow2" cx="20%" cy="18%" r="38%">
+      <stop offset="0%" stop-color="#F5C451" stop-opacity="0.12"/>
+      <stop offset="100%" stop-color="#061015" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="grid" width="36" height="36" patternUnits="userSpaceOnUse">
+      <path d="M36 0 L0 0 0 36" fill="none" stroke="rgba(255,255,255,0.038)" stroke-width="1"/>
+    </pattern>
+  </defs>
+
+  <rect width="1200" height="630" fill="url(#bg)"/>
+  <rect width="1200" height="630" fill="url(#grid)"/>
+  <rect width="1200" height="630" fill="url(#glow1)"/>
+  <rect width="1200" height="630" fill="url(#glow2)"/>
+
+  <!-- Chamfered outer frame -->
+  <path d="M56 28 H1144 L1172 56 V574 L1144 602 H56 L28 574 V56 Z" fill="none" stroke="url(#frame)" stroke-width="2.2" stroke-opacity="0.72"/>
+
+  <!-- Top telemetry bar -->
+  <rect x="76" y="68" width="14" height="14" transform="rotate(45 83 75)" fill="#2EE6A6"/>
+  <text x="108" y="81" fill="#2EE6A6" font-family="Consolas, Menlo, monospace" font-size="18" letter-spacing="3.2" font-weight="700">THE SEED // OPEN-SOURCE VIRTUAL WORLD KERNEL</text>
+  <rect x="920" y="56" width="204" height="36" rx="6" fill="rgba(245,196,81,0.08)" stroke="#F5C451" stroke-opacity="0.7" stroke-width="1.2"/>
+  <text x="1022" y="80" text-anchor="middle" fill="#F5C451" font-family="Consolas, Menlo, monospace" font-size="15" letter-spacing="1.6" font-weight="700">MIT • TRADEMARK-FREE</text>
+
+  <line x1="76" y1="114" x2="1124" y2="114" stroke="rgba(255,255,255,0.12)" stroke-width="1.2"/>
+
+  <!-- Headline -->
+  <text x="76" y="236" fill="#F5FBFC" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="86" font-weight="800" letter-spacing="-1">The Seed</text>
+  <text x="76" y="302" fill="#2EE6A6" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="34" font-weight="700">Autonomous Virtual World Engine</text>
+  <text x="76" y="352" fill="#A6CBD5" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="23" font-weight="400">Decoupled Kernel • Cross-World Seed Nexus v1.0</text>
+  <text x="76" y="388" fill="#A6CBD5" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="23" font-weight="400">11-Package Python SDK • MCP Server • Web3D PBR Runtime</text>
+
+  <!-- Feature chips -->
+  <g transform="translate(76, 444)">
+    <rect width="176" height="44" rx="6" fill="rgba(46,230,166,0.09)" stroke="#2EE6A6" stroke-opacity="0.55" stroke-width="1.2"/>
+    <text x="88" y="28" text-anchor="middle" fill="#E3FBF2" font-family="Consolas, Menlo, monospace" font-size="16" font-weight="700">11 SDK Packages</text>
+  </g>
+  <g transform="translate(268, 444)">
+    <rect width="166" height="44" rx="6" fill="rgba(63,224,255,0.09)" stroke="#3FE0FF" stroke-opacity="0.55" stroke-width="1.2"/>
+    <text x="83" y="28" text-anchor="middle" fill="#DFF8FF" font-family="Consolas, Menlo, monospace" font-size="16" font-weight="700">MCP / Docker</text>
+  </g>
+  <g transform="translate(450, 444)">
+    <rect width="194" height="44" rx="6" fill="rgba(245,196,81,0.09)" stroke="#F5C451" stroke-opacity="0.55" stroke-width="1.2"/>
+    <text x="97" y="28" text-anchor="middle" fill="#FFF3CF" font-family="Consolas, Menlo, monospace" font-size="16" font-weight="700">GPU 9-Bone Rig</text>
+  </g>
+  <g transform="translate(660, 444)">
+    <rect width="160" height="44" rx="6" fill="rgba(167,107,255,0.12)" stroke="#A76BFF" stroke-opacity="0.55" stroke-width="1.2"/>
+    <text x="80" y="28" text-anchor="middle" fill="#EFE4FF" font-family="Consolas, Menlo, monospace" font-size="16" font-weight="700">5-Sense Bus</text>
+  </g>
+
+  <!-- Right sacred geometric Seed core -->
+  <g transform="translate(956, 316)">
+    <circle cx="0" cy="0" r="158" fill="none" stroke="#3FE0FF" stroke-opacity="0.18" stroke-width="1.4" stroke-dasharray="10 8"/>
+    <circle cx="0" cy="0" r="126" fill="none" stroke="#F5C451" stroke-opacity="0.34" stroke-width="1.8" stroke-dasharray="6 6"/>
+    <circle cx="0" cy="0" r="96" fill="none" stroke="#2EE6A6" stroke-opacity="0.6" stroke-width="2.2"/>
+    <polygon points="0,-78 68,-39 68,39 0,78 -68,39 -68,-39" fill="rgba(46,230,166,0.08)" stroke="#F5C451" stroke-width="2.6"/>
+    <polygon points="0,-48 42,0 0,48 -42,0" fill="rgba(63,224,255,0.16)" stroke="#2EE6A6" stroke-width="2.2"/>
+    <circle cx="0" cy="0" r="11" fill="#F5C451"/>
+    <circle cx="0" cy="-96" r="5" fill="#2EE6A6"/>
+    <circle cx="83" cy="48" r="5" fill="#3FE0FF"/>
+    <circle cx="-83" cy="48" r="5" fill="#F5C451"/>
+  </g>
+
+  <!-- Bottom signature -->
+  <text x="76" y="556" fill="#6F94A0" font-family="Consolas, Menlo, monospace" font-size="16" letter-spacing="1.6">waterdolphinkiller.github.io/the-seed  •  SEED NEXUS v1.0  •  PYTHON 3.11+ &amp; WEB3D</text>
+</svg>

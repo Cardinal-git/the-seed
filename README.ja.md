@@ -5,6 +5,8 @@
   <a href="./README.en.md">English</a> |
   <strong>🇯🇵 日本語</strong>
   &nbsp;·&nbsp;
+  <a href="https://waterdolphinkiller.github.io/the-seed/ja/">🌐 公式サイト</a>
+  &nbsp;·&nbsp;
   <a href="./ARCHITECTURE.md">📐 アーキテクチャ</a>
   &nbsp;·&nbsp;
   <a href="./ROADMAP.md">🗺️ ロードマップ</a>
@@ -38,23 +40,24 @@
 
 **`The Seed`** は、**「クリーンな汎用コアエンジン × 独立ワールドパック（World-Packs）」の完全分離アーキテクチャ**を採用しています：
 
-1. **商標クリーンなコア**：本リポジトリにはオリジナルのカーネル仕様・数式・クロスワールド変換プロトコル・Web3D PBRランタイム・11種のテンプレートだけを置き、第三者の商標や特定作品の固有名詞は含みません。
+1. **商標クリーンなコア**：本リポジトリにはオリジナルのカーネル仕様・数式・クロスワールド変換プロトコル・Web3D PBRランタイム・11種のテンプレート（コア10種＋物語層コンパニオン `persona.md`）だけを置き、第三者の商標や特定作品の固有名詞は含みません。
 2. **Fork すれば始められる**：独立したリポジトリに `world-pack.yaml` を置けば、塔攻略RPG・ファンタジー世界・SFアリーナ・ソーシャルハブまで作れます。
 3. **世界をつなぐ（Seed Nexus）**：`Seed Nexus` プロトコルに準拠する二つの世界なら、レベル・熟練度・評判を標準JSONで移せます。
 
 ---
 
-## 🧩 7大コアモジュールと分担マップ（Division of Labor）
+## 🧩 8大コアモジュールと分担マップ（Division of Labor）
 
 | モジュール領域 | ディレクトリ / 仕様書 | 担当範囲 | 歓迎するコントリビューター |
 | :--- | :--- | :--- | :--- |
 | **1. 自律世界カーネル** | [`kernel/`](./kernel/) · [`systems/kernel/`](./systems/kernel/README.md) | 2プロセス自律生態管理、感覚安全バス（痛覚上限・緊急ログアウト）、安全圏保護 | システム・バックエンド設計者 |
 | **2. Seed Nexus 変換網** | [`nexus/`](./nexus/) · [`scripts/nexus_convert.py`](./scripts/nexus_convert.py) | 異世界アバター変換スキーマ、熟練度マッピング、装備隔離変換CLI | プロトコル・Python/Rust 開発者 |
 | **3. 汎用RPGシステム仕様** | [`systems/`](./systems/) · [`progression-curve.yaml`](./systems/progression-curve.yaml) | Lv.1〜100成長曲線、予兆型アクション戦闘フレーム、ジャストパリィ、スイッチ交代、多段ボス | 数値企画・バトルシステム設計者 |
-| **4. Web3D PBR ランタイム** | [`engine/web3d/`](./engine/web3d/) | 人型オートリグ読込、ワールド空間PBRウェザリング、斬撃軌跡＆ポリゴン消滅演出 | Three.js / WebGPU / GLSL 開発者 |
-| **5. 11種の即戦力テンプレート** | [`templates/`](./templates/) | `world-pack`・エリア・環境・ボス・スキル・アイテム・クエスト・NPC・ギルド・音響 | 世界観デザイナー・技術ライター |
+| **4. Web3D PBR ランタイム** | [`engine/web3d/`](./engine/web3d/) · [`docs/techniques/`](./docs/techniques/web3d-world-pack-techniques.md) | 人型オートリグ読込、ワールド空間PBRウェザリング、斬撃軌跡＆ポリゴン消滅演出、Web3D性能・環境技法ノート | Three.js / WebGPU / GLSL 開発者 |
+| **5. コア10種＋物語層1種テンプレート** | [`templates/`](./templates/) · [`templates/README.md`](./templates/README.md) | コア10種（`world-pack`・エリア・環境・ボス・スキル・アイテム・クエスト・NPCカード・ギルド・音響）＋物語層コンパニオン `persona.md` | 世界観デザイナー・技術ライター |
 | **6. 自動検証＆表彰ツール** | [`scripts/`](./scripts/) · [`.github/workflows/`](./.github/workflows/validate.yml) | 世界パック自動バリデータ、単体テスト、動的SVGパスポート生成器 | DevOps・ツール開発者 |
 | **7. オープンガバナンス＆生態系** | [`GOVERNANCE.md`](./GOVERNANCE.md) · [`rfcs/`](./rfcs/) · [`ECOSYSTEM.md`](./ECOSYSTEM.md) | オープンRFC審査、コミュニティ編集可能ロードマップ、認定外部ワールドパック登録 | メンテナー・ワールド創設者 |
+| **8. Python SDK・サーバー・スキル** | [`sdk/python/`](./sdk/python/) · [`server/`](./server/) · [`docs/MCP.md`](./docs/MCP.md) · [`kernel/skills/the-seed-kernel/`](./kernel/skills/the-seed-kernel/SKILL.md) | 11個の `theseed` パッケージ（Python 3.11+）、`seed` / `seed-mcp` CLI、MCP over HTTP・Docker イメージ、AIエージェント向けコアスキル | Python / MCP / バックエンド開発者 |
 
 ---
 
@@ -87,7 +90,7 @@
 git clone https://github.com/waterdolphinkiller/the-seed.git
 cd the-seed
 
-# 1. コア構成・システム仕様・全11種テンプレートを検証
+# 1. コア構成・システム仕様・コア10種テンプレートを検証
 python scripts/validate_world.py
 
 # 2. Seed Nexus コンバート自己テストを実行
@@ -99,11 +102,13 @@ python scripts/nexus_convert.py --demo
 # 4. 建築家SVGパスポートを再生成
 python scripts/generate_nexus_card.py
 
-# 5. Python SDK（Python 3.11+）と MCP サーバー
+# 5. Python SDK（Python 3.11+）と MCP サーバー（Windows: sdk\python\dev-install.ps1）
 sdk/python/dev-install.sh
 seed audit kernel/runtime/examples/mistweir --strict
 seed-mcp --root kernel/runtime/examples/mistweir
 ```
+
+SDK ドキュメント：[`sdk/python/README.md`](./sdk/python/README.md) · 不変条件：[`sdk/python/INVARIANTS.md`](./sdk/python/INVARIANTS.md) · MCP：[`docs/MCP.md`](./docs/MCP.md) · AIエージェント向けスキル：[`kernel/skills/the-seed-kernel/SKILL.md`](./kernel/skills/the-seed-kernel/SKILL.md) · Docker サーバー（`server/run_linux.sh` / `run_mac.sh` / `run_windows.ps1`）：[`server/README.md`](./server/README.md) · Web3D 性能・環境技法ノート：[`docs/techniques/web3d-world-pack-techniques.md`](./docs/techniques/web3d-world-pack-techniques.md)。
 
 参加したい方は **[`CONTRIBUTING.md`](./CONTRIBUTING.md)**、RFC は [`rfcs/0000-template.md`](./rfcs/0000-template.md)、ワールド登録は **[`ECOSYSTEM.md`](./ECOSYSTEM.md)** へ。
 
@@ -123,6 +128,6 @@ seed-mcp --root kernel/runtime/examples/mistweir
 
 ## ⚖️ デュアルライセンスと厳格なIP分離
 
-- **エンジンコード・プロトコル・スキーマ・スクリプト**（`kernel/`、`nexus/`、`engine/`、`scripts/`）：**[MIT License](./LICENSE)**
-- **システム設計書および11種テンプレート**（`systems/`、`templates/`、`docs/`）：**CC BY-SA 4.0**
+- **エンジンコード・プロトコル・スキーマ・SDK・サーバー・スクリプト・テスト**（`kernel/`、`nexus/`、`engine/`、`scripts/`、`sdk/`、`server/`、`tests/`）：**[MIT License](./LICENSE)**（`sdk/python/` と `server/seed-server/` の全12個の `pyproject.toml` で `license = "MIT"` を明記）
+- **ワールドテンプレートおよび仕様ドキュメント**（`templates/`、`kernel/*.md`、`nexus/*.md`）：[`LICENSE`](./LICENSE) に従い **CC BY-SA 4.0** でも利用可能
 - **IPファイアウォール**：`The Seed` のコアはオリジナルかつ商標フリーです。外部ワールドパックの内容と権利管理は、各リポジトリのメンテナーが責任を負います。

@@ -1,0 +1,63 @@
+# The Seed — Open-Source Virtual World Kernel (GitHub Pages)
+# Policy: saas-oss (open-source engine & docs: allow search citations and AI recall)
+# Content-Signal is a machine-readable usage preference declaration (not enforced by Googlebot).
+
+User-agent: *
+Allow: /
+Content-Signal: ai-train=yes, search=yes, ai-input=yes
+
+# Search & AI Citation Crawlers
+User-agent: Googlebot
+Allow: /
+
+User-agent: Bingbot
+Allow: /
+
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: Claude-SearchBot
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: Meta-WebIndexer
+Allow: /
+
+User-agent: DuckAssistBot
+Allow: /
+
+User-agent: Amzn-SearchBot
+Allow: /
+
+User-agent: MistralAI-Index
+Allow: /
+
+# User-Triggered Live Fetchers
+User-agent: ChatGPT-User
+Allow: /
+
+User-agent: Claude-User
+Allow: /
+
+User-agent: Perplexity-User
+Allow: /
+
+# Model Training & Control Tokens (explicitly allowed for open-source discovery & recall)
+User-agent: GPTBot
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: CCBot
+Allow: /
+
+User-agent: Google-Extended
+Allow: /
+
+User-agent: Applebot-Extended
+Allow: /
+
+Sitemap: https://waterdolphinkiller.github.io/the-seed/sitemap.xml
