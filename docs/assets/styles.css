@@ -457,26 +457,27 @@ html:lang(ja) .lead-quote { max-width: 44ch; line-height: 1.85; }
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 10px 14px;
+  gap: 8px 10px;
   margin: 0 0 32px;
   padding: 12px 0;
   border-top: 1px solid var(--line-subtle);
   border-bottom: 1px solid var(--line-subtle);
   font-family: var(--mono);
-  font-size: 0.74rem;
-  letter-spacing: 0.07em;
+  font-size: 0.68rem;
+  letter-spacing: 0.03em;
   color: var(--text-muted);
 }
 .spec-strip .spec-item {
   display: inline-flex;
   align-items: center;
-  gap: 14px;
+  gap: 10px;
   color: var(--text-body);
+  white-space: nowrap;
 }
 .spec-strip .spec-item:not(:last-child)::after {
   content: "◆";
-  font-size: 0.5rem;
-  color: rgba(46, 230, 166, 0.58);
+  font-size: 0.44rem;
+  color: rgba(46, 230, 166, 0.62);
 }
 
 /* ===========================
