@@ -5,7 +5,7 @@
 - **サイト**: https://waterdolphinkiller.github.io/the-seed/ja/
 - **リポジトリ**: https://github.com/waterdolphinkiller/the-seed
 - **ライセンス**: MIT（コード・SDK・サーバー・スキーマ・テスト）。`templates/`・`kernel/*.md`・`nexus/*.md` は CC BY-SA 4.0 でも利用可能
-- **スナップショット**: `95209e8` (2026-12-20) · 1 stars · SDK 11 パッケージ · 認定ワールド 2 件
+- **スナップショット**: `e140e01` (2026-12-20) · 1 stars · SDK 11 パッケージ · 認定ワールド 2 件
 
 ## 主要テクノロジー
 1. **11パッケージ Python SDK（`theseed`）**: Python 3.11+、標準ライブラリ＋PyYAML のみ、`O_NOFOLLOW` / Windows ハンドル固定の安全な I/O、重複キー拒否 JSON デコーダ、`INVARIANTS.md` で全不変量をテスト保証。
@@ -21,8 +21,8 @@
 - [PR #6: RFC-0001｜角色骨架與動畫格式（Humanoid / VRMA）](https://github.com/waterdolphinkiller/the-seed/pull/6)
 
 ## 最新コミット
+- `e140e01` (2026-12-20) style(pages): keep spec-strip single-line and polish zh/ja hero headline breaks
+- `bde086e` (2026-12-20) chore(pages): auto-sync live telemetry, RFCs, llms.txt & sitemap [skip ci]
 - `95209e8` (2026-12-20) style(pages): refine typography, seamless chamfer frames, button physics & motion consistency
 - `a3bd005` (2026-12-20) chore(pages): auto-sync live telemetry, RFCs, llms.txt & sitemap [skip ci]
 - `bc78d4a` (2026-12-20) fix(pages): resolve Web3D ES module paths via import.meta.url to avoid 404 fallback
-- `e48501c` (2026-12-20) chore(pages): auto-sync live telemetry, RFCs, llms.txt & sitemap [skip ci]
-- `1e3778e` (2026-12-20) feat(pages): launch trilingual GitHub Pages, 2026 SEO/GEO/AEO & live telemetry bot

@@ -5,7 +5,7 @@
   <subtitle>Automated feed of real commits and open RFC proposals for The Seed open-source virtual world kernel.</subtitle>
   <link rel="self" type="application/atom+xml" href="https://waterdolphinkiller.github.io/the-seed/feed.xml" />
   <link rel="alternate" type="text/html" href="https://waterdolphinkiller.github.io/the-seed/" />
-  <updated>2026-12-20T17:39:03+08:00</updated>
+  <updated>2026-12-20T17:46:42+08:00</updated>
   <entry>
     <id>tag:waterdolphinkiller.github.io,2026:the-seed:pr:10</id>
     <title>[PR #10 Draft] RFC-0004｜玩家 API（seed-server /play）</title>
@@ -37,6 +37,22 @@
     <updated>2026-12-20T07:45:04Z</updated>
     <author><name>CyberNovaPixelPulse</name></author>
     <summary type="text">Draft RFC pull request by @CyberNovaPixelPulse</summary>
+  </entry>
+  <entry>
+    <id>tag:waterdolphinkiller.github.io,2026:the-seed:commit:e140e01</id>
+    <title>[commit e140e01] style(pages): keep spec-strip single-line and polish zh/ja hero headline breaks</title>
+    <link rel="alternate" href="https://github.com/waterdolphinkiller/the-seed/commit/e140e01" />
+    <updated>2026-12-20T17:46:42+08:00</updated>
+    <author><name>waterdolphin</name></author>
+    <summary type="text">style(pages): keep spec-strip single-line and polish zh/ja hero headline breaks</summary>
+  </entry>
+  <entry>
+    <id>tag:waterdolphinkiller.github.io,2026:the-seed:commit:bde086e</id>
+    <title>[commit bde086e] chore(pages): auto-sync live telemetry, RFCs, llms.txt &amp; sitemap [skip ci]</title>
+    <link rel="alternate" href="https://github.com/waterdolphinkiller/the-seed/commit/bde086e" />
+    <updated>2026-12-20T09:39:57Z</updated>
+    <author><name>github-actions[bot]</name></author>
+    <summary type="text">chore(pages): auto-sync live telemetry, RFCs, llms.txt &amp; sitemap [skip ci]</summary>
   </entry>
   <entry>
     <id>tag:waterdolphinkiller.github.io,2026:the-seed:commit:95209e8</id>
@@ -85,21 +101,5 @@
     <updated>2026-12-19T15:31:01+08:00</updated>
     <author><name>kttcat</name></author>
     <summary type="text">docs(techniques): Web3D 世界包效能與環境技法筆記 v0.1 (#11)</summary>
-  </entry>
-  <entry>
-    <id>tag:waterdolphinkiller.github.io,2026:the-seed:commit:b1a9a9b</id>
-    <title>[commit b1a9a9b] docs: 文句整理＋repo map／SDK 事實更新 (#7)</title>
-    <link rel="alternate" href="https://github.com/waterdolphinkiller/the-seed/commit/b1a9a9b" />
-    <updated>2026-12-17T20:20:52+08:00</updated>
-    <author><name>HentaiP</name></author>
-    <summary type="text">docs: 文句整理＋repo map／SDK 事實更新 (#7)</summary>
-  </entry>
-  <entry>
-    <id>tag:waterdolphinkiller.github.io,2026:the-seed:commit:74c591b</id>
-    <title>[commit 74c591b] feat(sdk): cross-platform Python SDK (theseed) and Docker server (#5)</title>
-    <link rel="alternate" href="https://github.com/waterdolphinkiller/the-seed/commit/74c591b" />
-    <updated>2026-12-16T16:21:42+08:00</updated>
-    <author><name>HentaiP</name></author>
-    <summary type="text">feat(sdk): cross-platform Python SDK (theseed) and Docker server (#5)</summary>
   </entry>
 </feed>
