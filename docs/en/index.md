@@ -5,7 +5,7 @@
 - **Website**: https://waterdolphinkiller.github.io/the-seed/en/
 - **Repository**: https://github.com/waterdolphinkiller/the-seed
 - **License**: MIT (code, SDK, server, schemas, scripts, tests); CC BY-SA 4.0 additionally available for `templates/`, `kernel/*.md`, `nexus/*.md`
-- **Snapshot**: `d034bf3` (2026-12-20) · 1 stars · 11 SDK packages · 2 ecosystem worlds
+- **Snapshot**: `a39f26b` (2026-12-20) · 1 stars · 11 SDK packages · 2 ecosystem worlds
 
 ## Core Technologies
 1. **11-Package Python SDK (`theseed`)**: Python 3.11+, stdlib + PyYAML only, descriptor-pinned anti-symlink I/O (`O_NOFOLLOW` / Windows handle pinning), strict anti-duplicate-key JSON decoder, enforced invariants (`sdk/python/INVARIANTS.md`).
@@ -16,15 +16,14 @@
 6. **IP Firewall & Multi-OS CI**: Automated trademark scan across 9 core directories + Linux/macOS/Windows CI matrix.
 
 ## Open RFCs
-- [PR #12: feat(nexus): 資料驅動的轉換設定、簽章封包、可無損來回的跨世界角色交換](https://github.com/waterdolphinkiller/the-seed/pull/12)
 - [PR #10: RFC-0004｜玩家 API（seed-server /play）](https://github.com/waterdolphinkiller/the-seed/pull/10)
 - [PR #9: RFC-0003｜多人共用世界](https://github.com/waterdolphinkiller/the-seed/pull/9)
 - [PR #8: RFC-0002｜跨區存檔與共用旗標](https://github.com/waterdolphinkiller/the-seed/pull/8)
 - [PR #6: RFC-0001｜角色骨架與動畫格式（Humanoid / VRMA）](https://github.com/waterdolphinkiller/the-seed/pull/6)
 
 ## Recent Commits
+- `a39f26b` (2026-12-20) feat(nexus): 資料驅動的轉換設定、簽章封包、可無損來回的跨世界角色交換 (#12)
+- `093be25` (2026-12-20) chore(pages): auto-sync live telemetry, RFCs, llms.txt & sitemap [skip ci]
 - `d034bf3` (2026-12-20) docs(pages): clarify read-only MCP flow and separate Phase 1 RFC-0003/0004 from Phase 2 WebRTC
 - `87672ad` (2026-12-20) chore(pages): auto-sync live telemetry, RFCs, llms.txt & sitemap [skip ci]
 - `5ebb72e` (2026-12-20) style(pages): scale ja hero h1 to eliminate single-character orphan wrap
-- `1a4394d` (2026-12-20) chore(pages): auto-sync live telemetry, RFCs, llms.txt & sitemap [skip ci]
-- `e140e01` (2026-12-20) style(pages): keep spec-strip single-line and polish zh/ja hero headline breaks
