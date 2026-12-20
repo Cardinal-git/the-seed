@@ -33,7 +33,7 @@ core ◄── fs ◄── pack ◄── world ◄── session ◄── pro
   ▲                 ▲                 ▲  ▲
   ├── llm ──────────┼─────────────────┘  │
   ├── memory ──(fs)─┼────────────────────┘
-  ├── nexus         │
+  ├── nexus ──(pack)┤
   └── mcp ──────────┴── (pack, nexus)
 cli (the-seed) → every package
 ```
@@ -331,5 +331,32 @@ calls). A report's `boundary` is a directory path, or a `theseed.fs.reports.Boun
 identity of the directory the open `PackRoot` holds: from its descriptor, its handle on Windows, or on the fallback
 what it was when it was opened, never what its path names later; a closed root refuses); the walk is fenced by that
 identity, and `write_report` refuses (`UnsafeReportPath`) when the path the root was opened from no longer names
-it. A boundary that cannot be looked up is always a refusal, never "no fence". `theseed.nexus`: `convert_checked(avatar, target)` (the rules the MCP tool and `seed nexus --convert` share),
-`check_avatar`, `check_packet`, `AvatarError`.
+it. A boundary that cannot be looked up is always a refusal, never "no fence". `theseed.nexus` (nexus/NEXUS_PROTOCOL.md): conversion profiles are data (`load_profile`, `load_domains`,
+`ProfileCatalog`, `audit_problem`: `seed/profiles/`, shipped with the package); signed v2 packets with
+`export_avatar(character, world, key, target_world=..., ledger=...)` (a packet for one world, expiring within 30 days;
+the home snapshot recorded in this deployment's ledger, the avatar away from then on: `ExportRefused` with reason `away`
+until it comes back, `is_away`, `away_status`, `release_avatar(ledger, avatar_id, deployment_id=..., packet_id=None)`
+(it undoes only what that deployment recorded), `pending_export`; a visitor exported with the ledger leaves each
+deployment once per visit (another deployment taking it in does not end that deployment's visit), reason `departed`; a character no packet could carry, reason `unexportable`; a home block belongs to one deployment, others carry it, and a character carrying its own
+deployment's block (a copy imported `as_visitor`, marked `imported_as_visitor`) leaves as a visitor, never sealing
+a new snapshot), `verify_packet(packet, trust)`,
+`import_avatar(packet, world, trust, ledger, deployment_id=..., as_visitor=..., deliver=...)` (`ImportRefused.reason`,
+`wrong_target`, `home_not_restorable` and `unexportable` included: a return home that cannot be restored is refused
+unless `as_visitor`; `deployment_id` is required (a `NexusError` without it), and a snapshot is restored only by the
+deployment that sealed it; a visitor the next export would refuse is not imported, a snapshot restored at home always
+is (`report["warnings"]` says when it cannot leave again); and only `report["returned_home"]` true may overwrite the avatar the home keeps; only the latest home
+snapshot the ledger recorded is restored, each native skill at max(sealed, min(carried back times the home ratio,
+rounded half up, the cap)): `returned_value`, `report["returned"]`; a skill learned away is added only between partner
+worlds (`nexus_compatibility.partners`, `origin.partners` in the signed packet, `partnership`); `report["still_away"]`;
+`deliver` hands the result over before the import is recorded), queries never make a ledger (`transaction(create=False)`),
+the ledger archives what no longer decides anything (`split_entries`, `nexus-archive.jsonl`) and refuses, whole, a
+ledger with any line that does not read as strictly as a packet (`parse_json`: a repeated key, bytes that are not
+UTF-8, nesting too deep, NaN or Infinity, a control character outside JSON's white space), whose last line does not
+end with a line feed, or that is not exactly a record this version writes (`check_record`, `RECORD_FIELDS`: every
+field of its kind, of its type, no other, a known `event`;
+the format starts with v2's first release), and never writes past the size it reads (64 MiB: a write that would is
+refused before any file changes, an import before it delivers: `FileLedger.room_for`), the files through
+`read_world`, `read_key`, `read_trust`, `read_packet`, `write_key`,
+`FileLedger`; signing needs the `sign` extra (`cryptography`) and raises `SigningUnavailable` without it. The legacy
+v1 converter: `convert_checked(avatar, target)` (the rules the MCP tool and `seed nexus --convert` share),
+`check_avatar`, `check_packet`, `AvatarError`; its table `WORLD_PROFILES` is main's, frozen (it reads no profile).

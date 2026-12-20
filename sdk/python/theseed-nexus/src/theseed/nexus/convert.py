@@ -1,12 +1,17 @@
 """
-The Seed Nexus — Cross-World Character Conversion (Zero Dependencies)
+The Seed Nexus — the legacy v1 converter (`the-seed/nexus-avatar/v1`)
 
-Implements the canonical Seed Nexus conversion laws:
-1. Preserves avatar identity, height, and honor titles.
-2. Translates skill proficiencies (0-1000) cleanly across combat rulesets.
-3. Suspends incompatible skills (e.g. magic -> zero-magic world) without deleting them.
-4. Strips & vaults world-exclusive artifacts and local currency to protect economies.
-5. Signs every exported packet with a deterministic SHA-256 integrity hash.
+Kept as it was for the commands and tools that print v1 packets (`scripts/nexus_convert.py --test` and `--demo`,
+`seed nexus --convert`, the MCP `nexus_convert` tool); a v1 packet is unsigned and its `integrity_hash` is a digest that
+anyone can recompute, so it proves nothing about where it came from. New exchanges use v2 (`theseed.nexus.exchange`).
+
+v1 is frozen: what it prints for any avatar and any of its three targets is what main printed, byte for byte
+(sdk/python/tests/test_nexus_v1_main.py runs main's converter beside this one). So its table, `WORLD_PROFILES`, is
+written here as main wrote it, not built from the conversion profiles: a v2 profile suspends a whole category (every magic
+domain), where v1 suspends only the skills its table names and keeps every other one under its own name at 0.80. The v2
+profiles of the same three worlds (`seed/profiles/<id>.yaml`, `legacy_v1: true`) are the v2 view of them; a test holds
+their names and mapped skills equal to this table. The converter reads no file, so a damaged or missing profile never
+stops it (nor the MCP server, whose `nexus_convert` options are this table's keys).
 
 `main()` is the `nexus_convert.py` command (`--test`, `--demo`); `seed nexus` runs the same.
 """
@@ -53,6 +58,11 @@ WORLD_PROFILES: dict[str, dict[str, Any]] = {
         },
     },
 }
+
+
+def world_profiles() -> dict[str, dict[str, Any]]:
+    """The v1 targets (`WORLD_PROFILES`)."""
+    return WORLD_PROFILES
 
 
 def compute_integrity_hash(packet: dict[str, Any]) -> str:

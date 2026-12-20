@@ -42,7 +42,7 @@
 
 1. **核心本體零版權風險**：本倉庫只放原創的內核規範、數學公式、跨世界轉換協議、Web3D PBR 執行時與 11 份標準模板（10 個核心範本＋敘事層搭檔 `persona.md`），**不含任何第三方商標或特定作品專有名詞**。
 2. **Fork 就能開始**：Fork 本倉庫，或在自己的專案引用 `world-pack.yaml`，就能做出百層爬塔 RPG、修仙界、星際戰場或社交空間。
-3. **世界彼此互聯（Seed Nexus）**：兩座世界都遵守 `Seed Nexus` 協議時，玩家的等級、技能熟練度與聲望可以透過標準 JSON 檔互相轉移。
+3. **世界彼此互聯（Seed Nexus）**：兩座世界都遵守 `Seed Nexus` 協議時，玩家的角色可以帶著身分、外觀、稱號與技能熟練度，以簽章的 JSON 封包互相往來（技能依目標世界的轉換設定換算；貨幣與世界專屬物品留在原世界）。
 
 ---
 
@@ -203,6 +203,9 @@ the-seed/
 ```bash
 git clone https://github.com/waterdolphinkiller/the-seed.git
 cd the-seed
+
+# 0. 安裝 PyYAML（Seed Nexus 的轉換設定與 SDK 都用它讀 YAML）
+python -m pip install pyyaml
 
 # 1. 驗證核心結構、系統規範與 10 個核心模板完整度
 python scripts/validate_world.py
