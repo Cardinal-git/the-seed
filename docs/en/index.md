@@ -5,7 +5,7 @@
 - **Website**: https://waterdolphinkiller.github.io/the-seed/en/
 - **Repository**: https://github.com/waterdolphinkiller/the-seed
 - **License**: MIT (code, SDK, server, schemas, scripts, tests); CC BY-SA 4.0 additionally available for `templates/`, `kernel/*.md`, `nexus/*.md`
-- **Snapshot**: `1e3778e` (2026-12-20) · 1 stars · 11 SDK packages · 2 ecosystem worlds
+- **Snapshot**: `bc78d4a` (2026-12-20) · 1 stars · 11 SDK packages · 2 ecosystem worlds
 
 ## Core Technologies
 1. **11-Package Python SDK (`theseed`)**: Python 3.11+, stdlib + PyYAML only, descriptor-pinned anti-symlink I/O (`O_NOFOLLOW` / Windows handle pinning), strict anti-duplicate-key JSON decoder, enforced invariants (`sdk/python/INVARIANTS.md`).
@@ -22,8 +22,8 @@
 - [PR #6: RFC-0001｜角色骨架與動畫格式（Humanoid / VRMA）](https://github.com/waterdolphinkiller/the-seed/pull/6)
 
 ## Recent Commits
+- `bc78d4a` (2026-12-20) fix(pages): resolve Web3D ES module paths via import.meta.url to avoid 404 fallback
+- `e48501c` (2026-12-20) chore(pages): auto-sync live telemetry, RFCs, llms.txt & sitemap [skip ci]
 - `1e3778e` (2026-12-20) feat(pages): launch trilingual GitHub Pages, 2026 SEO/GEO/AEO & live telemetry bot
 - `64cd7eb` (2026-12-19) docs(techniques): Web3D 世界包效能與環境技法筆記 v0.1 (#11)
 - `b1a9a9b` (2026-12-17) docs: 文句整理＋repo map／SDK 事實更新 (#7)
-- `74c591b` (2026-12-16) feat(sdk): cross-platform Python SDK (theseed) and Docker server (#5)
-- `374e858` (2026-12-15) Merge pull request #4 from kttcat/conversion-social-crafting-v1
