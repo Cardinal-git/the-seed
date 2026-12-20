@@ -23,15 +23,18 @@ async function importFirstAvailable(candidates) {
   return null;
 }
 
+// Resolve Web3D modules relative to app.js (docs/assets/app.js -> ../engine/web3d/ on Pages, ../../engine/web3d/ locally)
+const WEB3D_CANDIDATES = (file) => [
+  new URL(`../engine/web3d/${file}`, import.meta.url).href,
+  new URL(`../../engine/web3d/${file}`, import.meta.url).href
+];
+
 // 1. Progressive Web3D Optical VFX (polygon shatter click burst)
 (async () => {
   const reduced = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
   const touch = window.matchMedia?.('(pointer: coarse)').matches;
   if (reduced || touch) return;
-  const mod = await importFirstAvailable([
-    `${BASE_PREFIX}engine/web3d/optical-vfx.js`,
-    `${BASE_PREFIX}../engine/web3d/optical-vfx.js`
-  ]);
+  const mod = await importFirstAvailable(WEB3D_CANDIDATES('optical-vfx.js'));
   if (mod?.initOpticalVfx) mod.initOpticalVfx();
 })();
 
@@ -40,10 +43,7 @@ document.querySelectorAll('[data-launch-dive]').forEach((btn) => {
   btn.addEventListener('click', async () => {
     const label = btn.textContent;
     btn.disabled = true;
-    const mod = await importFirstAvailable([
-      `${BASE_PREFIX}engine/web3d/dive-login.js`,
-      `${BASE_PREFIX}../engine/web3d/dive-login.js`
-    ]);
+    const mod = await importFirstAvailable(WEB3D_CANDIDATES('dive-login.js'));
     btn.disabled = false;
     btn.textContent = label;
     if (!mod?.launchSeedDiveLogin) {
