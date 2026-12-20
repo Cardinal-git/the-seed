@@ -5,7 +5,7 @@
   <subtitle>Automated feed of real commits and open RFC proposals for The Seed open-source virtual world kernel.</subtitle>
   <link rel="self" type="application/atom+xml" href="https://waterdolphinkiller.github.io/the-seed/feed.xml" />
   <link rel="alternate" type="text/html" href="https://waterdolphinkiller.github.io/the-seed/" />
-  <updated>2026-12-19T15:31:01+08:00</updated>
+  <updated>2026-12-20T17:19:50+08:00</updated>
   <entry>
     <id>tag:waterdolphinkiller.github.io,2026:the-seed:pr:10</id>
     <title>[PR #10 Draft] RFC-0004｜玩家 API（seed-server /play）</title>
@@ -37,6 +37,14 @@
     <updated>2026-12-20T07:45:04Z</updated>
     <author><name>CyberNovaPixelPulse</name></author>
     <summary type="text">Draft RFC pull request by @CyberNovaPixelPulse</summary>
+  </entry>
+  <entry>
+    <id>tag:waterdolphinkiller.github.io,2026:the-seed:commit:1e3778e</id>
+    <title>[commit 1e3778e] feat(pages): launch trilingual GitHub Pages, 2026 SEO/GEO/AEO &amp; live telemetry bot</title>
+    <link rel="alternate" href="https://github.com/waterdolphinkiller/the-seed/commit/1e3778e" />
+    <updated>2026-12-20T17:19:50+08:00</updated>
+    <author><name>waterdolphin</name></author>
+    <summary type="text">feat(pages): launch trilingual GitHub Pages, 2026 SEO/GEO/AEO &amp; live telemetry bot</summary>
   </entry>
   <entry>
     <id>tag:waterdolphinkiller.github.io,2026:the-seed:commit:64cd7eb</id>
@@ -93,13 +101,5 @@
     <updated>2026-12-14T23:12:47+08:00</updated>
     <author><name>kttcat</name></author>
     <summary type="text">🌱 [ECOSYSTEM] 登記 World-Pack #002：Townplace（都市奇幻）</summary>
-  </entry>
-  <entry>
-    <id>tag:waterdolphinkiller.github.io,2026:the-seed:commit:9323b84</id>
-    <title>[commit 9323b84] docs: add official Discord developer community invite across READMEs</title>
-    <link rel="alternate" href="https://github.com/waterdolphinkiller/the-seed/commit/9323b84" />
-    <updated>2026-12-14T19:18:35+08:00</updated>
-    <author><name>waterdolphin</name></author>
-    <summary type="text">docs: add official Discord developer community invite across READMEs</summary>
   </entry>
 </feed>

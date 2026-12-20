@@ -5,7 +5,7 @@
 - **サイト**: https://waterdolphinkiller.github.io/the-seed/ja/
 - **リポジトリ**: https://github.com/waterdolphinkiller/the-seed
 - **ライセンス**: MIT（コード・SDK・サーバー・スキーマ・テスト）。`templates/`・`kernel/*.md`・`nexus/*.md` は CC BY-SA 4.0 でも利用可能
-- **スナップショット**: `64cd7eb` (2026-12-19) · 1 stars · SDK 11 パッケージ · 認定ワールド 2 件
+- **スナップショット**: `1e3778e` (2026-12-20) · 1 stars · SDK 11 パッケージ · 認定ワールド 2 件
 
 ## 主要テクノロジー
 1. **11パッケージ Python SDK（`theseed`）**: Python 3.11+、標準ライブラリ＋PyYAML のみ、`O_NOFOLLOW` / Windows ハンドル固定の安全な I/O、重複キー拒否 JSON デコーダ、`INVARIANTS.md` で全不変量をテスト保証。
@@ -21,8 +21,8 @@
 - [PR #6: RFC-0001｜角色骨架與動畫格式（Humanoid / VRMA）](https://github.com/waterdolphinkiller/the-seed/pull/6)
 
 ## 最新コミット
+- `1e3778e` (2026-12-20) feat(pages): launch trilingual GitHub Pages, 2026 SEO/GEO/AEO & live telemetry bot
 - `64cd7eb` (2026-12-19) docs(techniques): Web3D 世界包效能與環境技法筆記 v0.1 (#11)
 - `b1a9a9b` (2026-12-17) docs: 文句整理＋repo map／SDK 事實更新 (#7)
 - `74c591b` (2026-12-16) feat(sdk): cross-platform Python SDK (theseed) and Docker server (#5)
 - `374e858` (2026-12-15) Merge pull request #4 from kttcat/conversion-social-crafting-v1
-- `62ce469` (2026-12-15) feat(profiles): add social_crafting_v1 conversion profile RFC
