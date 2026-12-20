@@ -5,7 +5,7 @@
   <subtitle>Automated feed of real commits and open RFC proposals for The Seed open-source virtual world kernel.</subtitle>
   <link rel="self" type="application/atom+xml" href="https://waterdolphinkiller.github.io/the-seed/feed.xml" />
   <link rel="alternate" type="text/html" href="https://waterdolphinkiller.github.io/the-seed/" />
-  <updated>2026-12-20T17:46:42+08:00</updated>
+  <updated>2026-12-20T17:49:49+08:00</updated>
   <entry>
     <id>tag:waterdolphinkiller.github.io,2026:the-seed:pr:10</id>
     <title>[PR #10 Draft] RFC-0004｜玩家 API（seed-server /play）</title>
@@ -37,6 +37,22 @@
     <updated>2026-12-20T07:45:04Z</updated>
     <author><name>CyberNovaPixelPulse</name></author>
     <summary type="text">Draft RFC pull request by @CyberNovaPixelPulse</summary>
+  </entry>
+  <entry>
+    <id>tag:waterdolphinkiller.github.io,2026:the-seed:commit:5ebb72e</id>
+    <title>[commit 5ebb72e] style(pages): scale ja hero h1 to eliminate single-character orphan wrap</title>
+    <link rel="alternate" href="https://github.com/waterdolphinkiller/the-seed/commit/5ebb72e" />
+    <updated>2026-12-20T17:49:49+08:00</updated>
+    <author><name>waterdolphin</name></author>
+    <summary type="text">style(pages): scale ja hero h1 to eliminate single-character orphan wrap</summary>
+  </entry>
+  <entry>
+    <id>tag:waterdolphinkiller.github.io,2026:the-seed:commit:1a4394d</id>
+    <title>[commit 1a4394d] chore(pages): auto-sync live telemetry, RFCs, llms.txt &amp; sitemap [skip ci]</title>
+    <link rel="alternate" href="https://github.com/waterdolphinkiller/the-seed/commit/1a4394d" />
+    <updated>2026-12-20T09:47:27Z</updated>
+    <author><name>github-actions[bot]</name></author>
+    <summary type="text">chore(pages): auto-sync live telemetry, RFCs, llms.txt &amp; sitemap [skip ci]</summary>
   </entry>
   <entry>
     <id>tag:waterdolphinkiller.github.io,2026:the-seed:commit:e140e01</id>
@@ -85,21 +101,5 @@
     <updated>2026-12-20T09:21:56Z</updated>
     <author><name>github-actions[bot]</name></author>
     <summary type="text">chore(pages): auto-sync live telemetry, RFCs, llms.txt &amp; sitemap [skip ci]</summary>
-  </entry>
-  <entry>
-    <id>tag:waterdolphinkiller.github.io,2026:the-seed:commit:1e3778e</id>
-    <title>[commit 1e3778e] feat(pages): launch trilingual GitHub Pages, 2026 SEO/GEO/AEO &amp; live telemetry bot</title>
-    <link rel="alternate" href="https://github.com/waterdolphinkiller/the-seed/commit/1e3778e" />
-    <updated>2026-12-20T17:19:50+08:00</updated>
-    <author><name>waterdolphin</name></author>
-    <summary type="text">feat(pages): launch trilingual GitHub Pages, 2026 SEO/GEO/AEO &amp; live telemetry bot</summary>
-  </entry>
-  <entry>
-    <id>tag:waterdolphinkiller.github.io,2026:the-seed:commit:64cd7eb</id>
-    <title>[commit 64cd7eb] docs(techniques): Web3D 世界包效能與環境技法筆記 v0.1 (#11)</title>
-    <link rel="alternate" href="https://github.com/waterdolphinkiller/the-seed/commit/64cd7eb" />
-    <updated>2026-12-19T15:31:01+08:00</updated>
-    <author><name>kttcat</name></author>
-    <summary type="text">docs(techniques): Web3D 世界包效能與環境技法筆記 v0.1 (#11)</summary>
   </entry>
 </feed>
