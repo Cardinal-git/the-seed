@@ -18,7 +18,7 @@ Live snapshot: HEAD 5ebb72e (2026-12-20) · 1 GitHub star · 11 Python SDK packa
 
 ## Core Documentation & Technical Specs
 
-- [MCP Server Guide](./MCP.md): Offline JSON-RPC 2.0 stdio MCP tools (seed-mcp) and strict sandboxed validate_zone_files workflow.
+- [MCP Server Guide](./MCP.md): Read-only/validation JSON-RPC 2.0 stdio MCP tools (seed-mcp); scaffold_zone only returns content and validate_zone_files uses an ephemeral scratch dir so the server never writes to pack files.
 - [Web3D World-Pack Techniques v0.1](./techniques/web3d-world-pack-techniques.md): Measured browser 3D optimization notes (grid batching, texel snapping, hysteresis LOD, raycast bounding spheres, rAF frame budget queue, single nightFactor, shared wind field, Gerstner waves).
 - [Architect Passports & Rewards](./REWARDS.md): Four-tier honor system (GENESIS, KERNEL_MASTER, WORLD_FOUNDER, SEED_BUILDER) and dynamic SVG passport cards.
 - [Architecture Whitepaper](https://github.com/waterdolphinkiller/the-seed/blob/main/ARCHITECTURE.md): 4-layer Engine vs. World-Pack boundary, 1 unit = 1 meter scale, and IP firewall rules.

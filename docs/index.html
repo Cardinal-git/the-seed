@@ -149,7 +149,7 @@
             "name": "AI 代理（LLM / Coding Agent）如何直接協作建立合規的世界區域？",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "透過內建的 seed-mcp（離線 JSON-RPC 2.0 stdio MCP 伺服器）與 Docker 版 seed-server，AI 代理可以直接讀取規格與範本，並呼叫 validate_zone_files 在私有暫存目錄先驗證新區域再落地寫入。倉庫也內附 kernel/skills/the-seed-kernel/SKILL.md 與 10 份參考文件，確保代理遵循引擎不變量。"
+              "text": "透過內建的 seed-mcp（離線 JSON-RPC 2.0 stdio MCP 伺服器）與 Docker 版 seed-server，AI 代理可讀取規格與範本，並遵循「產生草稿 → 暫存驗證，通過後由代理寫入」流程：MCP 工具皆為唯讀／驗證（scaffold_zone 只回傳內容，validate_zone_files 僅在私有暫存目錄驗證後即清除），伺服器端不會寫入世界包檔案，最終寫入由代理自行負責。倉庫也內附 kernel/skills/the-seed-kernel/SKILL.md 與 10 份參考文件，確保代理遵循引擎不變量。"
             }
           },
           {
@@ -297,7 +297,7 @@
         </div>
         <div class="bot-meta">
           <!-- BOT:START:BOT_META -->
-<span>SYNC: <code>2026-12-20</code> · COMMIT: <code>5ebb72e</code> · SOURCE: <code>github-api</code> · HASH: <code>d0052022fbc74d8c</code></span>
+<span>SYNC: <code>2026-12-20</code> · COMMIT: <code>5ebb72e</code> · SOURCE: <code>cached-or-local</code> · HASH: <code>297285990e0c4d83</code></span>
 <!-- BOT:END:BOT_META -->
           <a class="arrow-link" href="./data/telemetry.json">查看 telemetry.json</a>
         </div>
@@ -376,9 +376,9 @@
             <div class="card-inner">
               <span class="card-kicker">02 · MCP &amp; DOCKER RUNTIME</span>
               <h3>AI 代理原生 MCP 介面與伺服器</h3>
-              <p>提供零 SDK 依賴的離線 JSON-RPC 2.0 stdio 伺服器（<code>seed-mcp</code>）與 Docker HTTP 版（<code>seed-server</code>），讓 LLM 代理能安全執行「讀取規格 → 暫存驗證 → 落地寫入」閉環。</p>
+              <p>提供零 SDK 依賴的離線 JSON-RPC 2.0 stdio 伺服器（<code>seed-mcp</code>）與 Docker HTTP 版（<code>seed-server</code>）。MCP 工具皆為唯讀／驗證，<code>scaffold_zone</code> 也只回傳內容不寫檔；依循「產生草稿 → 暫存驗證，通過後由代理寫入」流程，伺服器端不寫檔。</p>
               <ul>
-                <li><code>validate_zone_files</code> 於私有暫存目錄驗證後自動清除</li>
+                <li><code>validate_zone_files</code> 僅於私有暫存目錄驗證後即清除，伺服器端不寫入世界包</li>
                 <li>隨附 <code>kernel/skills/the-seed-kernel/SKILL.md</code> 與 10 份參考規範</li>
                 <li>內建 Linux / macOS / Windows 三平台 Docker 啟動腳本</li>
               </ul>
@@ -540,8 +540,8 @@
             </thead>
             <tbody>
               <tr><td><code>Phase 0</code></td><td>核心種子誕生</td><td>雙倉分離架構、Kernel/Nexus Schema、Web3D 三模組、11 份模板、World #001（✅ 已完成）</td></tr>
-              <tr><td><code>Phase 1</code></td><td>多世界聯通與 AI 工具鏈</td><td>11 套件 Python SDK、MCP/Docker 伺服器與 kernel skill（✅ 已落地）；<code>world-shell.js</code>、Web UI 轉換器與跨倉庫校驗（🚧 進行中）</td></tr>
-              <tr><td><code>Phase 2</code></td><td>次世代 Web3D 引擎進化</td><td>Three.js WebGPU + TSL、Rapier3D Rust/WASM 物理、SparkJS <code>.spz</code> 混合高斯潑濺、Seed-Net WebRTC 多人連線</td></tr>
+              <tr><td><code>Phase 1</code></td><td>多世界聯通與 AI 工具鏈</td><td>11 套件 Python SDK、MCP/Docker 伺服器與 kernel skill（✅ 已落地）；<code>world-shell.js</code>、Web UI 轉換器與跨倉庫校驗（🚧 進行中）；伺服器權威的多人共用世界與玩家 API（RFC-0003／0004，進行中）</td></tr>
+              <tr><td><code>Phase 2</code></td><td>次世代 Web3D 引擎進化</td><td>Three.js WebGPU + TSL、Rapier3D Rust/WASM 物理、SparkJS <code>.spz</code> 混合高斯潑濺、Seed-Net WebRTC 低延遲同步</td></tr>
               <tr><td><code>Phase 3</code></td><td>全感官硬體抽象層</td><td>Sensory Output Adapter（XR / 觸覺背心 / 空間音訊）與去中心化 Seed Nexus 聯邦註冊網</td></tr>
             </tbody>
           </table>
@@ -560,6 +560,7 @@
         <h3 class="subhead mt-lg">最新主分支提交紀錄 <a class="arrow-link" href="./feed.xml">Atom Feed</a></h3>
         <!-- BOT:START:COMMIT_LIST -->
 <ul class="feed-list">
+  <li class="feed-item"><a href="https://github.com/waterdolphinkiller/the-seed/commit/87672ad" rel="noopener"><code>87672ad</code><span>chore(pages): auto-sync live telemetry, RFCs, llms.txt &amp; sitemap [skip ci]</span></a><span class="feed-meta">@github-actions[bot] · 2026-12-20</span></li>
   <li class="feed-item"><a href="https://github.com/waterdolphinkiller/the-seed/commit/5ebb72e" rel="noopener"><code>5ebb72e</code><span>style(pages): scale ja hero h1 to eliminate single-character orphan wrap</span></a><span class="feed-meta">@waterdolphin · 2026-12-20</span></li>
   <li class="feed-item"><a href="https://github.com/waterdolphinkiller/the-seed/commit/1a4394d" rel="noopener"><code>1a4394d</code><span>chore(pages): auto-sync live telemetry, RFCs, llms.txt &amp; sitemap [skip ci]</span></a><span class="feed-meta">@github-actions[bot] · 2026-12-20</span></li>
   <li class="feed-item"><a href="https://github.com/waterdolphinkiller/the-seed/commit/e140e01" rel="noopener"><code>e140e01</code><span>style(pages): keep spec-strip single-line and polish zh/ja hero headline breaks</span></a><span class="feed-meta">@waterdolphin · 2026-12-20</span></li>
@@ -567,7 +568,6 @@
   <li class="feed-item"><a href="https://github.com/waterdolphinkiller/the-seed/commit/95209e8" rel="noopener"><code>95209e8</code><span>style(pages): refine typography, seamless chamfer frames, button physics &amp; motion consistency</span></a><span class="feed-meta">@waterdolphin · 2026-12-20</span></li>
   <li class="feed-item"><a href="https://github.com/waterdolphinkiller/the-seed/commit/a3bd005" rel="noopener"><code>a3bd005</code><span>chore(pages): auto-sync live telemetry, RFCs, llms.txt &amp; sitemap [skip ci]</span></a><span class="feed-meta">@github-actions[bot] · 2026-12-20</span></li>
   <li class="feed-item"><a href="https://github.com/waterdolphinkiller/the-seed/commit/bc78d4a" rel="noopener"><code>bc78d4a</code><span>fix(pages): resolve Web3D ES module paths via import.meta.url to avoid 404 fallback</span></a><span class="feed-meta">@waterdolphin · 2026-12-20</span></li>
-  <li class="feed-item"><a href="https://github.com/waterdolphinkiller/the-seed/commit/e48501c" rel="noopener"><code>e48501c</code><span>chore(pages): auto-sync live telemetry, RFCs, llms.txt &amp; sitemap [skip ci]</span></a><span class="feed-meta">@github-actions[bot] · 2026-12-20</span></li>
 </ul>
 <!-- BOT:END:COMMIT_LIST -->
       </div>
@@ -645,7 +645,7 @@ server/run_linux.sh &lt;packs_dir&gt; &lt;config_dir&gt; &lt;data_dir&gt;</pre>
           </details>
           <details class="faq-item">
             <summary>AI 代理（LLM / Coding Agent）如何直接協作建立合規的世界區域？</summary>
-            <p>透過內建的 seed-mcp（離線 JSON-RPC 2.0 stdio MCP 伺服器）與 Docker 版 seed-server，AI 代理可以直接讀取規格與範本，並呼叫 validate_zone_files 在私有暫存目錄先驗證新區域再落地寫入。倉庫也內附 kernel/skills/the-seed-kernel/SKILL.md 與 10 份參考文件，確保代理遵循引擎不變量。</p>
+            <p>透過內建的 seed-mcp（離線 JSON-RPC 2.0 stdio MCP 伺服器）與 Docker 版 seed-server，AI 代理可讀取規格與範本，並遵循「產生草稿 → 暫存驗證，通過後由代理寫入」流程：MCP 工具皆為唯讀／驗證（scaffold_zone 只回傳內容，validate_zone_files 僅在私有暫存目錄驗證後即清除），伺服器端不會寫入世界包檔案，最終寫入由代理自行負責。倉庫也內附 kernel/skills/the-seed-kernel/SKILL.md 與 10 份參考文件，確保代理遵循引擎不變量。</p>
           </details>
           <details class="faq-item">
             <summary>The Seed 的授權方式與版權防火牆如何運作？</summary>

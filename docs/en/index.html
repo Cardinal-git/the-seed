@@ -140,7 +140,7 @@
             "name": "How can AI coding agents safely author valid zones with The Seed?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Via seed-mcp (offline JSON-RPC 2.0 stdio MCP server) and seed-server (Docker HTTP), agents read schemas and templates and call validate_zone_files inside a private scratch directory before writing to disk. The repo also ships kernel/skills/the-seed-kernel/SKILL.md and 10 reference specs verified against code."
+              "text": "Via seed-mcp (offline JSON-RPC 2.0 stdio MCP server) and seed-server (Docker HTTP), agents follow a draft → scratch validation → agent writes on pass flow. All MCP tools are read-only or validating (scaffold_zone only returns content and validate_zone_files verifies inside a private scratch directory that is deleted afterward); the server never writes to pack files, and writing is performed by the agent itself. The repo also ships kernel/skills/the-seed-kernel/SKILL.md and 10 reference specs verified against code."
             }
           },
           {
@@ -280,7 +280,7 @@
         </div>
         <div class="bot-meta">
           <!-- BOT:START:BOT_META -->
-<span>SYNC: <code>2026-12-20</code> · COMMIT: <code>5ebb72e</code> · SOURCE: <code>github-api</code> · HASH: <code>d0052022fbc74d8c</code></span>
+<span>SYNC: <code>2026-12-20</code> · COMMIT: <code>5ebb72e</code> · SOURCE: <code>cached-or-local</code> · HASH: <code>297285990e0c4d83</code></span>
 <!-- BOT:END:BOT_META -->
           <a class="arrow-link" href="../data/telemetry.json">Inspect telemetry.json</a>
         </div>
@@ -356,9 +356,9 @@
             <div class="card-inner">
               <span class="card-kicker">02 · MCP &amp; DOCKER RUNTIME</span>
               <h3>AI-Agent-Native Authoring Loop</h3>
-              <p>Zero-SDK-dependency JSON-RPC 2.0 stdio MCP server (<code>seed-mcp</code>) plus containerized HTTP <code>seed-server</code> so coding agents validate zones before touching disk.</p>
+              <p>Zero-SDK-dependency JSON-RPC 2.0 stdio MCP server (<code>seed-mcp</code>) plus containerized HTTP <code>seed-server</code>. All MCP tools are read-only or validating — <code>scaffold_zone</code> only returns content without writing files, following a “draft → scratch validation → agent writes on pass” flow with zero server-side pack writes.</p>
               <ul>
-                <li>Sandboxed <code>validate_zone_files</code> dry-run validation</li>
+                <li><code>validate_zone_files</code> runs in a private scratch dir then cleans up — server never writes to the pack</li>
                 <li><code>kernel/skills/the-seed-kernel/SKILL.md</code> + 10 verified refs</li>
                 <li>Linux, macOS, and Windows Docker launcher scripts</li>
               </ul>
@@ -516,8 +516,8 @@
             </thead>
             <tbody>
               <tr><td><code>Phase 0</code></td><td>Core Bootstrap</td><td>Decoupled architecture, Kernel/Nexus schemas, Web3D trio, 11 templates, World #001 (✅ Done)</td></tr>
-              <tr><td><code>Phase 1</code></td><td>Nexus &amp; AI Tooling</td><td>11-pkg Python SDK, MCP/Docker server, kernel skill (✅ Shipped); <code>world-shell.js</code> &amp; Web UI converter (🚧 In progress)</td></tr>
-              <tr><td><code>Phase 2</code></td><td>Next-Gen Web3D</td><td>Three.js WebGPU + TSL, Rapier3D Rust/WASM physics, SparkJS <code>.spz</code> Gaussian Splatting, Seed-Net WebRTC</td></tr>
+              <tr><td><code>Phase 1</code></td><td>Nexus &amp; AI Tooling</td><td>11-pkg Python SDK, MCP/Docker server, kernel skill (✅ Shipped); <code>world-shell.js</code> &amp; Web UI converter (🚧 In progress); server-authoritative shared multiplayer world &amp; player API (RFC-0003 / 0004, in progress)</td></tr>
+              <tr><td><code>Phase 2</code></td><td>Next-Gen Web3D</td><td>Three.js WebGPU + TSL, Rapier3D Rust/WASM physics, SparkJS <code>.spz</code> Gaussian Splatting, Seed-Net WebRTC low-latency sync</td></tr>
               <tr><td><code>Phase 3</code></td><td>Full-Sensory HAL</td><td>Sensory Output Adapter (XR / haptics / spatial audio) &amp; federated Seed Nexus registry</td></tr>
             </tbody>
           </table>
@@ -534,6 +534,7 @@
         <h3 class="subhead mt-lg">Recent Commits on <code>main</code> <a class="arrow-link" href="../feed.xml">Atom Feed</a></h3>
         <!-- BOT:START:COMMIT_LIST -->
 <ul class="feed-list">
+  <li class="feed-item"><a href="https://github.com/waterdolphinkiller/the-seed/commit/87672ad" rel="noopener"><code>87672ad</code><span>chore(pages): auto-sync live telemetry, RFCs, llms.txt &amp; sitemap [skip ci]</span></a><span class="feed-meta">@github-actions[bot] · 2026-12-20</span></li>
   <li class="feed-item"><a href="https://github.com/waterdolphinkiller/the-seed/commit/5ebb72e" rel="noopener"><code>5ebb72e</code><span>style(pages): scale ja hero h1 to eliminate single-character orphan wrap</span></a><span class="feed-meta">@waterdolphin · 2026-12-20</span></li>
   <li class="feed-item"><a href="https://github.com/waterdolphinkiller/the-seed/commit/1a4394d" rel="noopener"><code>1a4394d</code><span>chore(pages): auto-sync live telemetry, RFCs, llms.txt &amp; sitemap [skip ci]</span></a><span class="feed-meta">@github-actions[bot] · 2026-12-20</span></li>
   <li class="feed-item"><a href="https://github.com/waterdolphinkiller/the-seed/commit/e140e01" rel="noopener"><code>e140e01</code><span>style(pages): keep spec-strip single-line and polish zh/ja hero headline breaks</span></a><span class="feed-meta">@waterdolphin · 2026-12-20</span></li>
@@ -541,7 +542,6 @@
   <li class="feed-item"><a href="https://github.com/waterdolphinkiller/the-seed/commit/95209e8" rel="noopener"><code>95209e8</code><span>style(pages): refine typography, seamless chamfer frames, button physics &amp; motion consistency</span></a><span class="feed-meta">@waterdolphin · 2026-12-20</span></li>
   <li class="feed-item"><a href="https://github.com/waterdolphinkiller/the-seed/commit/a3bd005" rel="noopener"><code>a3bd005</code><span>chore(pages): auto-sync live telemetry, RFCs, llms.txt &amp; sitemap [skip ci]</span></a><span class="feed-meta">@github-actions[bot] · 2026-12-20</span></li>
   <li class="feed-item"><a href="https://github.com/waterdolphinkiller/the-seed/commit/bc78d4a" rel="noopener"><code>bc78d4a</code><span>fix(pages): resolve Web3D ES module paths via import.meta.url to avoid 404 fallback</span></a><span class="feed-meta">@waterdolphin · 2026-12-20</span></li>
-  <li class="feed-item"><a href="https://github.com/waterdolphinkiller/the-seed/commit/e48501c" rel="noopener"><code>e48501c</code><span>chore(pages): auto-sync live telemetry, RFCs, llms.txt &amp; sitemap [skip ci]</span></a><span class="feed-meta">@github-actions[bot] · 2026-12-20</span></li>
 </ul>
 <!-- BOT:END:COMMIT_LIST -->
       </div>
@@ -615,7 +615,7 @@ server/run_linux.sh &lt;packs_dir&gt; &lt;config_dir&gt; &lt;data_dir&gt;</pre>
           </details>
           <details class="faq-item">
             <summary>How can AI coding agents safely author valid zones with The Seed?</summary>
-            <p>Via seed-mcp (offline JSON-RPC 2.0 stdio MCP server) and seed-server (Docker HTTP), agents read schemas and templates and call validate_zone_files inside a private scratch directory before writing to disk. The repo also ships kernel/skills/the-seed-kernel/SKILL.md and 10 reference specs verified against code.</p>
+            <p>Via seed-mcp (offline JSON-RPC 2.0 stdio MCP server) and seed-server (Docker HTTP), agents follow a draft → scratch validation → agent writes on pass flow. All MCP tools are read-only or validating (scaffold_zone only returns content and validate_zone_files verifies inside a private scratch directory that is deleted afterward); the server never writes to pack files, and writing is performed by the agent itself. The repo also ships kernel/skills/the-seed-kernel/SKILL.md and 10 reference specs verified against code.</p>
           </details>
           <details class="faq-item">
             <summary>What license covers The Seed and how does the IP firewall work?</summary>

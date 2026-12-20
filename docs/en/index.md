@@ -9,7 +9,7 @@
 
 ## Core Technologies
 1. **11-Package Python SDK (`theseed`)**: Python 3.11+, stdlib + PyYAML only, descriptor-pinned anti-symlink I/O (`O_NOFOLLOW` / Windows handle pinning), strict anti-duplicate-key JSON decoder, enforced invariants (`sdk/python/INVARIANTS.md`).
-2. **MCP & Docker Server**: Offline `seed-mcp` JSON-RPC 2.0 stdio server with sandboxed `validate_zone_files`, plus `seed-server` MCP over HTTP Docker image (`server/run_linux.sh`, `run_mac.sh`, `run_windows.ps1`).
+2. **MCP & Docker Server**: Offline `seed-mcp` JSON-RPC 2.0 stdio server with read-only/validation tools (`scaffold_zone` only returns content; `validate_zone_files` verifies in an ephemeral scratch dir — the server never writes to pack files, and the agent writes after passing), plus `seed-server` MCP over HTTP Docker image (`server/run_linux.sh`, `run_mac.sh`, `run_windows.ps1`).
 3. **Web3D PBR Runtime**: Meshopt `.glb` loader with real-time GPU 9-bone procedural auto-skinning, world-space anti-tiling weathering + contact AO shaders, 0%-idle-CPU optical shatter VFX, and zero-dependency Five-Sense Full-Dive login overlay (`engine/web3d/dive-login.js`).
 4. **Five-Sense Physics Bus & Combat**: `sensory-bus.schema.yaml` (sight, hearing, touch/thermoception, smell, taste), `180–450 ms` telegraphed action combat frames, Just Parry, Switch relay.
 5. **Seed Nexus Protocol v1.0**: Cross-world avatar conversion with `0–1000` proficiency scaling, currency/artifact vaulting, and SHA-256 `integrity_hash` verification.
@@ -22,8 +22,8 @@
 - [PR #6: RFC-0001｜角色骨架與動畫格式（Humanoid / VRMA）](https://github.com/waterdolphinkiller/the-seed/pull/6)
 
 ## Recent Commits
+- `87672ad` (2026-12-20) chore(pages): auto-sync live telemetry, RFCs, llms.txt & sitemap [skip ci]
 - `5ebb72e` (2026-12-20) style(pages): scale ja hero h1 to eliminate single-character orphan wrap
 - `1a4394d` (2026-12-20) chore(pages): auto-sync live telemetry, RFCs, llms.txt & sitemap [skip ci]
 - `e140e01` (2026-12-20) style(pages): keep spec-strip single-line and polish zh/ja hero headline breaks
 - `bde086e` (2026-12-20) chore(pages): auto-sync live telemetry, RFCs, llms.txt & sitemap [skip ci]
-- `95209e8` (2026-12-20) style(pages): refine typography, seamless chamfer frames, button physics & motion consistency

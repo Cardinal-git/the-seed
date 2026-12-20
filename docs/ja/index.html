@@ -140,7 +140,7 @@
             "name": "AI エージェントはどうやって安全にワールド領域を作成できますか？",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "オフライン JSON-RPC 2.0 stdio の seed-mcp と Docker HTTP 版 seed-server を通じ、エージェントは validate_zone_files でプライベート一時ディレクトリ上に検証してから書き込めます。kernel/skills/the-seed-kernel/SKILL.md と10本の参照ドキュメントも同梱しています。"
+              "text": "オフライン JSON-RPC 2.0 stdio の seed-mcp と Docker HTTP 版 seed-server はすべて読み取り／検証専用で（scaffold_zone は内容を返すだけ、validate_zone_files は検証後に破棄されるプライベート一時ディレクトリのみ使用）、サーバー側はワールドパックへ書き込みません。「ドラフト生成 → 一時検証 → 合格後にエージェントが書き込み」のフローで動作します。kernel/skills/the-seed-kernel/SKILL.md と10本の参照ドキュメントも同梱しています。"
             }
           }
         ]
@@ -272,7 +272,7 @@
         </div>
         <div class="bot-meta">
           <!-- BOT:START:BOT_META -->
-<span>SYNC: <code>2026-12-20</code> · COMMIT: <code>5ebb72e</code> · SOURCE: <code>github-api</code> · HASH: <code>d0052022fbc74d8c</code></span>
+<span>SYNC: <code>2026-12-20</code> · COMMIT: <code>5ebb72e</code> · SOURCE: <code>cached-or-local</code> · HASH: <code>297285990e0c4d83</code></span>
 <!-- BOT:END:BOT_META -->
           <a class="arrow-link" href="../data/telemetry.json">telemetry.json</a>
         </div>
@@ -342,7 +342,7 @@
             <div class="card-inner">
               <span class="card-kicker">02 · MCP &amp; DOCKER RUNTIME</span>
               <h3>AIエージェント向け MCP 基盤</h3>
-              <p>オフライン JSON-RPC 2.0 stdio の <code>seed-mcp</code> と Docker HTTP 版 <code>seed-server</code>。<code>validate_zone_files</code> で書き込み前に一時ディレクトリ検証が可能です。</p>
+              <p>オフライン JSON-RPC 2.0 stdio の <code>seed-mcp</code> と Docker HTTP 版 <code>seed-server</code>。全ツールが読み取り／検証専用で <code>scaffold_zone</code> も内容を返すだけでファイルは書きません。「ドラフト生成 → 一時検証 → 合格後にエージェントが書き込み」の流れで、サーバー側はワールドパックへ書き込みません。</p>
               <div class="card-foot"><a class="arrow-link" href="../MCP.md">docs/MCP.md</a></div>
             </div>
           </article>
@@ -473,8 +473,8 @@
             </thead>
             <tbody>
               <tr><td><code>Phase 0</code></td><td>コア誕生</td><td>分離アーキテクチャ、Kernel/Nexus スキーマ、Web3D 3モジュール、11テンプレート（✅ 完了）</td></tr>
-              <tr><td><code>Phase 1</code></td><td>AI / MCP ツール群</td><td>11パッケージ SDK、MCP/Docker サーバー、kernel skill（✅ 実装済）；<code>world-shell.js</code> 等（🚧 進行中）</td></tr>
-              <tr><td><code>Phase 2</code></td><td>次世代 Web3D</td><td>Three.js WebGPU + TSL、Rapier3D WASM 物理、SparkJS <code>.spz</code>、Seed-Net WebRTC</td></tr>
+              <tr><td><code>Phase 1</code></td><td>AI / MCP ツール群</td><td>11パッケージ SDK、MCP/Docker サーバー、kernel skill（✅ 実装済）；<code>world-shell.js</code> 等（🚧 進行中）；サーバー権威のマルチ共有ワールドとプレイヤー API（RFC-0003／0004、進行中）</td></tr>
+              <tr><td><code>Phase 2</code></td><td>次世代 Web3D</td><td>Three.js WebGPU + TSL、Rapier3D WASM 物理、SparkJS <code>.spz</code>、Seed-Net WebRTC 低遅延同期</td></tr>
               <tr><td><code>Phase 3</code></td><td>全感覚 HAL</td><td>Sensory Output Adapter（XR / ハプティクス / 空間音響）と分散 Seed Nexus 連邦網</td></tr>
             </tbody>
           </table>
@@ -491,6 +491,7 @@
         <h3 class="subhead mt-lg"><code>main</code> の最新コミット <a class="arrow-link" href="../feed.xml">Atom フィード</a></h3>
         <!-- BOT:START:COMMIT_LIST -->
 <ul class="feed-list">
+  <li class="feed-item"><a href="https://github.com/waterdolphinkiller/the-seed/commit/87672ad" rel="noopener"><code>87672ad</code><span>chore(pages): auto-sync live telemetry, RFCs, llms.txt &amp; sitemap [skip ci]</span></a><span class="feed-meta">@github-actions[bot] · 2026-12-20</span></li>
   <li class="feed-item"><a href="https://github.com/waterdolphinkiller/the-seed/commit/5ebb72e" rel="noopener"><code>5ebb72e</code><span>style(pages): scale ja hero h1 to eliminate single-character orphan wrap</span></a><span class="feed-meta">@waterdolphin · 2026-12-20</span></li>
   <li class="feed-item"><a href="https://github.com/waterdolphinkiller/the-seed/commit/1a4394d" rel="noopener"><code>1a4394d</code><span>chore(pages): auto-sync live telemetry, RFCs, llms.txt &amp; sitemap [skip ci]</span></a><span class="feed-meta">@github-actions[bot] · 2026-12-20</span></li>
   <li class="feed-item"><a href="https://github.com/waterdolphinkiller/the-seed/commit/e140e01" rel="noopener"><code>e140e01</code><span>style(pages): keep spec-strip single-line and polish zh/ja hero headline breaks</span></a><span class="feed-meta">@waterdolphin · 2026-12-20</span></li>
@@ -498,7 +499,6 @@
   <li class="feed-item"><a href="https://github.com/waterdolphinkiller/the-seed/commit/95209e8" rel="noopener"><code>95209e8</code><span>style(pages): refine typography, seamless chamfer frames, button physics &amp; motion consistency</span></a><span class="feed-meta">@waterdolphin · 2026-12-20</span></li>
   <li class="feed-item"><a href="https://github.com/waterdolphinkiller/the-seed/commit/a3bd005" rel="noopener"><code>a3bd005</code><span>chore(pages): auto-sync live telemetry, RFCs, llms.txt &amp; sitemap [skip ci]</span></a><span class="feed-meta">@github-actions[bot] · 2026-12-20</span></li>
   <li class="feed-item"><a href="https://github.com/waterdolphinkiller/the-seed/commit/bc78d4a" rel="noopener"><code>bc78d4a</code><span>fix(pages): resolve Web3D ES module paths via import.meta.url to avoid 404 fallback</span></a><span class="feed-meta">@waterdolphin · 2026-12-20</span></li>
-  <li class="feed-item"><a href="https://github.com/waterdolphinkiller/the-seed/commit/e48501c" rel="noopener"><code>e48501c</code><span>chore(pages): auto-sync live telemetry, RFCs, llms.txt &amp; sitemap [skip ci]</span></a><span class="feed-meta">@github-actions[bot] · 2026-12-20</span></li>
 </ul>
 <!-- BOT:END:COMMIT_LIST -->
       </div>
@@ -572,7 +572,7 @@ server/run_linux.sh &lt;packs_dir&gt; &lt;config_dir&gt; &lt;data_dir&gt;</pre>
           </details>
           <details class="faq-item">
             <summary>AI エージェントはどうやって安全にワールド領域を作成できますか？</summary>
-            <p>オフライン JSON-RPC 2.0 stdio の seed-mcp と Docker HTTP 版 seed-server を通じ、エージェントは validate_zone_files でプライベート一時ディレクトリ上に検証してから書き込めます。kernel/skills/the-seed-kernel/SKILL.md と10本の参照ドキュメントも同梱しています。</p>
+            <p>オフライン JSON-RPC 2.0 stdio の seed-mcp と Docker HTTP 版 seed-server はすべて読み取り／検証専用で（scaffold_zone は内容を返すだけ、validate_zone_files は検証後に破棄されるプライベート一時ディレクトリのみ使用）、サーバー側はワールドパックへ書き込みません。「ドラフト生成 → 一時検証 → 合格後にエージェントが書き込み」のフローで動作します。kernel/skills/the-seed-kernel/SKILL.md と10本の参照ドキュメントも同梱しています。</p>
           </details>
         </div>
       </div>

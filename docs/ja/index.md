@@ -9,7 +9,7 @@
 
 ## 主要テクノロジー
 1. **11パッケージ Python SDK（`theseed`）**: Python 3.11+、標準ライブラリ＋PyYAML のみ、`O_NOFOLLOW` / Windows ハンドル固定の安全な I/O、重複キー拒否 JSON デコーダ、`INVARIANTS.md` で全不変量をテスト保証。
-2. **MCP & Docker サーバー**: オフライン JSON-RPC 2.0 stdio `seed-mcp`、`validate_zone_files` サンドボックス検証、HTTP 対応 Docker イメージ `seed-server`。
+2. **MCP & Docker サーバー**: 読み取り／検証専用のオフライン JSON-RPC 2.0 stdio `seed-mcp`（`scaffold_zone` は内容を返すだけ、`validate_zone_files` は一時検証のみでサーバー側は書き込まず、合格後にエージェントが書き込み）、HTTP 対応 Docker イメージ `seed-server`。
 3. **Web3D PBR ランタイム**: Meshopt `.glb` GPU 9ボーン自動スキニング、ワールド空間 PBR 風化シェーダー、アイドル負荷0%の光学破片エフェクト、依存ゼロの五感ダイブログイン（`dive-login.js`）。
 4. **五感物理バス＆予兆戦闘**: 視覚・聴覚・温冷触覚・嗅覚・味覚の `sensory-bus.schema.yaml` と `180–450 ms` 予兆アクション戦闘フレーム。
 5. **Seed Nexus Protocol v1.0**: 熟練度（0–1000）マッピング、通貨・固有装備の隔離保管、SHA-256 `integrity_hash` による往復整合性。
@@ -21,8 +21,8 @@
 - [PR #6: RFC-0001｜角色骨架與動畫格式（Humanoid / VRMA）](https://github.com/waterdolphinkiller/the-seed/pull/6)
 
 ## 最新コミット
+- `87672ad` (2026-12-20) chore(pages): auto-sync live telemetry, RFCs, llms.txt & sitemap [skip ci]
 - `5ebb72e` (2026-12-20) style(pages): scale ja hero h1 to eliminate single-character orphan wrap
 - `1a4394d` (2026-12-20) chore(pages): auto-sync live telemetry, RFCs, llms.txt & sitemap [skip ci]
 - `e140e01` (2026-12-20) style(pages): keep spec-strip single-line and polish zh/ja hero headline breaks
 - `bde086e` (2026-12-20) chore(pages): auto-sync live telemetry, RFCs, llms.txt & sitemap [skip ci]
-- `95209e8` (2026-12-20) style(pages): refine typography, seamless chamfer frames, button physics & motion consistency

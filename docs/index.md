@@ -9,7 +9,7 @@
 
 ## 前沿核心技術
 1. **11 套件跨平台 Python SDK（`theseed`）**: Python 3.11+、零重框架依賴（標準庫 + PyYAML）、`O_NOFOLLOW` / Windows handle 釘選安全 I/O、嚴格拒絕重複鍵的單一 JSON 解碼器與 `INVARIANTS.md` 測試鎖定。
-2. **MCP 與 Docker 伺服器**: 離線 JSON-RPC 2.0 stdio 伺服器 `seed-mcp`（含記憶體暫存驗證 `validate_zone_files`）與支援 HTTP 的 `seed-server` Docker 映像（Linux / macOS / Windows 啟動腳本）。
+2. **MCP 與 Docker 伺服器**: 唯讀／驗證導向的離線 JSON-RPC 2.0 stdio 伺服器 `seed-mcp`（`scaffold_zone` 僅回傳內容、`validate_zone_files` 僅在私有暫存目錄驗證後清除，伺服器端不寫檔；通過後由代理自行寫入），以及支援 HTTP 的 `seed-server` Docker 映像（Linux / macOS / Windows 啟動腳本）。
 3. **Web3D PBR 執行時**: Meshopt `.glb` 即時 GPU 9 骨骼自動綁骨、世界空間反重複風化＋接觸陰影 Shader、閒置 0% CPU/GPU 多邊形消散特效，以及零依賴五感潛行登入過場（`dive-login.js`）。
 4. **五感物理總線與預判戰鬥**: `sensory-bus.schema.yaml`（視/聽/觸溫/嗅/味五感參數）、`180–450 ms` 前搖動作幀數、`Just Parry` 與 `Switch` 輪換機制。
 5. **Seed Nexus Protocol v1.0**: 跨世界熟練度（0–1000）無損映射、貨幣與專屬裝備安全封存、SHA-256 `integrity_hash` 往復校驗。
@@ -22,8 +22,8 @@
 - [PR #6: RFC-0001｜角色骨架與動畫格式（Humanoid / VRMA）](https://github.com/waterdolphinkiller/the-seed/pull/6)
 
 ## 最新提交紀錄
+- `87672ad` (2026-12-20) chore(pages): auto-sync live telemetry, RFCs, llms.txt & sitemap [skip ci]
 - `5ebb72e` (2026-12-20) style(pages): scale ja hero h1 to eliminate single-character orphan wrap
 - `1a4394d` (2026-12-20) chore(pages): auto-sync live telemetry, RFCs, llms.txt & sitemap [skip ci]
 - `e140e01` (2026-12-20) style(pages): keep spec-strip single-line and polish zh/ja hero headline breaks
 - `bde086e` (2026-12-20) chore(pages): auto-sync live telemetry, RFCs, llms.txt & sitemap [skip ci]
-- `95209e8` (2026-12-20) style(pages): refine typography, seamless chamfer frames, button physics & motion consistency

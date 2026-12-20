@@ -340,7 +340,7 @@ Live snapshot: HEAD ${data.repo.head_sha} (${data.last_modified_date}) · ${data
 
 ## Core Documentation & Technical Specs
 
-- [MCP Server Guide](./MCP.md): Offline JSON-RPC 2.0 stdio MCP tools (seed-mcp) and strict sandboxed validate_zone_files workflow.
+- [MCP Server Guide](./MCP.md): Read-only/validation JSON-RPC 2.0 stdio MCP tools (seed-mcp); scaffold_zone only returns content and validate_zone_files uses an ephemeral scratch dir so the server never writes to pack files.
 - [Web3D World-Pack Techniques v0.1](./techniques/web3d-world-pack-techniques.md): Measured browser 3D optimization notes (grid batching, texel snapping, hysteresis LOD, raycast bounding spheres, rAF frame budget queue, single nightFactor, shared wind field, Gerstner waves).
 - [Architect Passports & Rewards](./REWARDS.md): Four-tier honor system (GENESIS, KERNEL_MASTER, WORLD_FOUNDER, SEED_BUILDER) and dynamic SVG passport cards.
 - [Architecture Whitepaper](${REPO_URL}/blob/main/ARCHITECTURE.md): 4-layer Engine vs. World-Pack boundary, 1 unit = 1 meter scale, and IP firewall rules.
@@ -434,7 +434,7 @@ function buildMarkdownCompanion(lang, data) {
 
 ## Core Technologies
 1. **11-Package Python SDK (\`theseed\`)**: Python 3.11+, stdlib + PyYAML only, descriptor-pinned anti-symlink I/O (\`O_NOFOLLOW\` / Windows handle pinning), strict anti-duplicate-key JSON decoder, enforced invariants (\`sdk/python/INVARIANTS.md\`).
-2. **MCP & Docker Server**: Offline \`seed-mcp\` JSON-RPC 2.0 stdio server with sandboxed \`validate_zone_files\`, plus \`seed-server\` MCP over HTTP Docker image (\`server/run_linux.sh\`, \`run_mac.sh\`, \`run_windows.ps1\`).
+2. **MCP & Docker Server**: Offline \`seed-mcp\` JSON-RPC 2.0 stdio server with read-only/validation tools (\`scaffold_zone\` only returns content; \`validate_zone_files\` verifies in an ephemeral scratch dir — the server never writes to pack files, and the agent writes after passing), plus \`seed-server\` MCP over HTTP Docker image (\`server/run_linux.sh\`, \`run_mac.sh\`, \`run_windows.ps1\`).
 3. **Web3D PBR Runtime**: Meshopt \`.glb\` loader with real-time GPU 9-bone procedural auto-skinning, world-space anti-tiling weathering + contact AO shaders, 0%-idle-CPU optical shatter VFX, and zero-dependency Five-Sense Full-Dive login overlay (\`engine/web3d/dive-login.js\`).
 4. **Five-Sense Physics Bus & Combat**: \`sensory-bus.schema.yaml\` (sight, hearing, touch/thermoception, smell, taste), \`180–450 ms\` telegraphed action combat frames, Just Parry, Switch relay.
 5. **Seed Nexus Protocol v1.0**: Cross-world avatar conversion with \`0–1000\` proficiency scaling, currency/artifact vaulting, and SHA-256 \`integrity_hash\` verification.
@@ -460,7 +460,7 @@ ${recent}
 
 ## 主要テクノロジー
 1. **11パッケージ Python SDK（\`theseed\`）**: Python 3.11+、標準ライブラリ＋PyYAML のみ、\`O_NOFOLLOW\` / Windows ハンドル固定の安全な I/O、重複キー拒否 JSON デコーダ、\`INVARIANTS.md\` で全不変量をテスト保証。
-2. **MCP & Docker サーバー**: オフライン JSON-RPC 2.0 stdio \`seed-mcp\`、\`validate_zone_files\` サンドボックス検証、HTTP 対応 Docker イメージ \`seed-server\`。
+2. **MCP & Docker サーバー**: 読み取り／検証専用のオフライン JSON-RPC 2.0 stdio \`seed-mcp\`（\`scaffold_zone\` は内容を返すだけ、\`validate_zone_files\` は一時検証のみでサーバー側は書き込まず、合格後にエージェントが書き込み）、HTTP 対応 Docker イメージ \`seed-server\`。
 3. **Web3D PBR ランタイム**: Meshopt \`.glb\` GPU 9ボーン自動スキニング、ワールド空間 PBR 風化シェーダー、アイドル負荷0%の光学破片エフェクト、依存ゼロの五感ダイブログイン（\`dive-login.js\`）。
 4. **五感物理バス＆予兆戦闘**: 視覚・聴覚・温冷触覚・嗅覚・味覚の \`sensory-bus.schema.yaml\` と \`180–450 ms\` 予兆アクション戦闘フレーム。
 5. **Seed Nexus Protocol v1.0**: 熟練度（0–1000）マッピング、通貨・固有装備の隔離保管、SHA-256 \`integrity_hash\` による往復整合性。
@@ -484,7 +484,7 @@ ${recent}
 
 ## 前沿核心技術
 1. **11 套件跨平台 Python SDK（\`theseed\`）**: Python 3.11+、零重框架依賴（標準庫 + PyYAML）、\`O_NOFOLLOW\` / Windows handle 釘選安全 I/O、嚴格拒絕重複鍵的單一 JSON 解碼器與 \`INVARIANTS.md\` 測試鎖定。
-2. **MCP 與 Docker 伺服器**: 離線 JSON-RPC 2.0 stdio 伺服器 \`seed-mcp\`（含記憶體暫存驗證 \`validate_zone_files\`）與支援 HTTP 的 \`seed-server\` Docker 映像（Linux / macOS / Windows 啟動腳本）。
+2. **MCP 與 Docker 伺服器**: 唯讀／驗證導向的離線 JSON-RPC 2.0 stdio 伺服器 \`seed-mcp\`（\`scaffold_zone\` 僅回傳內容、\`validate_zone_files\` 僅在私有暫存目錄驗證後清除，伺服器端不寫檔；通過後由代理自行寫入），以及支援 HTTP 的 \`seed-server\` Docker 映像（Linux / macOS / Windows 啟動腳本）。
 3. **Web3D PBR 執行時**: Meshopt \`.glb\` 即時 GPU 9 骨骼自動綁骨、世界空間反重複風化＋接觸陰影 Shader、閒置 0% CPU/GPU 多邊形消散特效，以及零依賴五感潛行登入過場（\`dive-login.js\`）。
 4. **五感物理總線與預判戰鬥**: \`sensory-bus.schema.yaml\`（視/聽/觸溫/嗅/味五感參數）、\`180–450 ms\` 前搖動作幀數、\`Just Parry\` 與 \`Switch\` 輪換機制。
 5. **Seed Nexus Protocol v1.0**: 跨世界熟練度（0–1000）無損映射、貨幣與專屬裝備安全封存、SHA-256 \`integrity_hash\` 往復校驗。
