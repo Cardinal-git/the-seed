@@ -22,8 +22,8 @@
 - [PR #6: RFC-0001｜角色骨架與動畫格式（Humanoid / VRMA）](https://github.com/waterdolphinkiller/the-seed/pull/6)
 
 ## 最新提交紀錄
+- `a3bd005` (2026-12-20) chore(pages): auto-sync live telemetry, RFCs, llms.txt & sitemap [skip ci]
 - `bc78d4a` (2026-12-20) fix(pages): resolve Web3D ES module paths via import.meta.url to avoid 404 fallback
 - `e48501c` (2026-12-20) chore(pages): auto-sync live telemetry, RFCs, llms.txt & sitemap [skip ci]
 - `1e3778e` (2026-12-20) feat(pages): launch trilingual GitHub Pages, 2026 SEO/GEO/AEO & live telemetry bot
 - `64cd7eb` (2026-12-19) docs(techniques): Web3D 世界包效能與環境技法筆記 v0.1 (#11)
-- `b1a9a9b` (2026-12-17) docs: 文句整理＋repo map／SDK 事實更新 (#7)

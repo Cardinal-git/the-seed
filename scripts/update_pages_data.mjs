@@ -220,16 +220,17 @@ function renderRfcList(prs, lang) {
     return `<ul class="feed-list"><li class="feed-item"><span>${escapeHtml(empty[lang])}</span></li></ul>`;
   }
   return `<ul class="feed-list">\n${prs.map((pr) => {
+    const cls = pr.draft ? 'draft' : 'open';
     const badge = pr.draft ? 'DRAFT' : 'OPEN';
     const date = (pr.updated_at || '').slice(0, 10);
-    return `  <li class="feed-item"><a href="${escapeHtml(pr.url)}" rel="noopener">#${pr.number} ${escapeHtml(pr.title)}</a><span class="feed-meta">${badge} · @${escapeHtml(pr.author)} · ${date}</span></li>`;
+    return `  <li class="feed-item"><a href="${escapeHtml(pr.url)}" rel="noopener"><span class="pill-tag ${cls}">${badge}</span>#${pr.number} ${escapeHtml(pr.title)}</a><span class="feed-meta">@${escapeHtml(pr.author)} · ${date}</span></li>`;
   }).join('\n')}\n</ul>`;
 }
 
 function renderCommitList(commits) {
   return `<ul class="feed-list">\n${commits.map((c) => {
     const date = (c.date || '').slice(0, 10);
-    return `  <li class="feed-item"><a href="${escapeHtml(c.url)}" rel="noopener"><code>${escapeHtml(c.sha)}</code> ${escapeHtml(c.subject)}</a><span class="feed-meta">@${escapeHtml(c.author)} · ${date}</span></li>`;
+    return `  <li class="feed-item"><a href="${escapeHtml(c.url)}" rel="noopener"><code>${escapeHtml(c.sha)}</code><span>${escapeHtml(c.subject)}</span></a><span class="feed-meta">@${escapeHtml(c.author)} · ${date}</span></li>`;
   }).join('\n')}\n</ul>`;
 }
 
@@ -276,12 +277,12 @@ function renderKpiStrip(data, lang) {
   }[lang];
 
   return `<div class="kpi-grid">
-  <div class="kpi-card gold"><span class="kpi-label">${L.stars[0]}</span><span class="kpi-val" data-metric="stars">${data.repo.stars}</span><span class="kpi-note">${L.stars[1]}</span></div>
-  <div class="kpi-card"><span class="kpi-label">${L.sdk[0]}</span><span class="kpi-val">${data.metrics.sdk_packages}</span><span class="kpi-note">${L.sdk[1]}</span></div>
-  <div class="kpi-card cyan"><span class="kpi-label">${L.tests[0]}</span><span class="kpi-val">${data.metrics.sdk_tests} / ${data.metrics.golden_scenarios}</span><span class="kpi-note">${L.tests[1]}</span></div>
-  <div class="kpi-card"><span class="kpi-label">${L.templates[0]}</span><span class="kpi-val">${data.metrics.templates_total}</span><span class="kpi-note">${L.templates[1]}</span></div>
-  <div class="kpi-card cyan"><span class="kpi-label">${L.rfcs[0]}</span><span class="kpi-val" data-metric="open_prs">${data.open_prs.length}</span><span class="kpi-note">${L.rfcs[1]}</span></div>
-  <div class="kpi-card gold"><span class="kpi-label">${L.worlds[0]}</span><span class="kpi-val">${data.metrics.ecosystem_worlds}</span><span class="kpi-note">${L.worlds[1]}</span></div>
+  <div class="kpi-card gold"><div class="kpi-inner"><span class="kpi-label">${L.stars[0]}</span><span class="kpi-val" data-metric="stars">${data.repo.stars}</span><span class="kpi-note">${L.stars[1]}</span></div></div>
+  <div class="kpi-card"><div class="kpi-inner"><span class="kpi-label">${L.sdk[0]}</span><span class="kpi-val">${data.metrics.sdk_packages}</span><span class="kpi-note">${L.sdk[1]}</span></div></div>
+  <div class="kpi-card cyan"><div class="kpi-inner"><span class="kpi-label">${L.tests[0]}</span><span class="kpi-val">${data.metrics.sdk_tests} / ${data.metrics.golden_scenarios}</span><span class="kpi-note">${L.tests[1]}</span></div></div>
+  <div class="kpi-card"><div class="kpi-inner"><span class="kpi-label">${L.templates[0]}</span><span class="kpi-val">${data.metrics.templates_total}</span><span class="kpi-note">${L.templates[1]}</span></div></div>
+  <div class="kpi-card cyan"><div class="kpi-inner"><span class="kpi-label">${L.rfcs[0]}</span><span class="kpi-val" data-metric="open_prs">${data.open_prs.length}</span><span class="kpi-note">${L.rfcs[1]}</span></div></div>
+  <div class="kpi-card gold"><div class="kpi-inner"><span class="kpi-label">${L.worlds[0]}</span><span class="kpi-val">${data.metrics.ecosystem_worlds}</span><span class="kpi-note">${L.worlds[1]}</span></div></div>
 </div>`;
 }
 
