@@ -5,7 +5,7 @@
 - **サイト**: https://waterdolphinkiller.github.io/the-seed/ja/
 - **リポジトリ**: https://github.com/waterdolphinkiller/the-seed
 - **ライセンス**: MIT（コード・SDK・サーバー・スキーマ・テスト）。`templates/`・`kernel/*.md`・`nexus/*.md` は CC BY-SA 4.0 でも利用可能
-- **スナップショット**: `a39f26b` (2026-12-20) · 1 stars · SDK 11 パッケージ · 認定ワールド 2 件
+- **スナップショット**: `165a114` (2026-12-20) · 1 stars · SDK 11 パッケージ · 認定ワールド 2 件
 
 ## 主要テクノロジー
 1. **11パッケージ Python SDK（`theseed`）**: Python 3.11+、標準ライブラリ＋PyYAML のみ、`O_NOFOLLOW` / Windows ハンドル固定の安全な I/O、重複キー拒否 JSON デコーダ、`INVARIANTS.md` で全不変量をテスト保証。
@@ -21,8 +21,8 @@
 - [PR #6: RFC-0001｜角色骨架與動畫格式（Humanoid / VRMA）](https://github.com/waterdolphinkiller/the-seed/pull/6)
 
 ## 最新コミット
+- `165a114` (2026-12-20) chore(pages): auto-sync live telemetry, RFCs, llms.txt & sitemap [skip ci]
 - `a39f26b` (2026-12-20) feat(nexus): 資料驅動的轉換設定、簽章封包、可無損來回的跨世界角色交換 (#12)
 - `093be25` (2026-12-20) chore(pages): auto-sync live telemetry, RFCs, llms.txt & sitemap [skip ci]
 - `d034bf3` (2026-12-20) docs(pages): clarify read-only MCP flow and separate Phase 1 RFC-0003/0004 from Phase 2 WebRTC
 - `87672ad` (2026-12-20) chore(pages): auto-sync live telemetry, RFCs, llms.txt & sitemap [skip ci]
-- `5ebb72e` (2026-12-20) style(pages): scale ja hero h1 to eliminate single-character orphan wrap

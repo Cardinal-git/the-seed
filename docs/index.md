@@ -5,7 +5,7 @@
 - **官方網站**: https://waterdolphinkiller.github.io/the-seed/
 - **GitHub 倉庫**: https://github.com/waterdolphinkiller/the-seed
 - **授權**: MIT（程式碼、SDK、伺服器、Schema、腳本與測試）；`templates/`、`kernel/*.md`、`nexus/*.md` 另提供 CC BY-SA 4.0
-- **快照**: `a39f26b` (2026-12-20) · 1 stars · 11 SDK 套件 · 2 個生態世界
+- **快照**: `165a114` (2026-12-20) · 1 stars · 11 SDK 套件 · 2 個生態世界
 
 ## 前沿核心技術
 1. **11 套件跨平台 Python SDK（`theseed`）**: Python 3.11+、零重框架依賴（標準庫 + PyYAML）、`O_NOFOLLOW` / Windows handle 釘選安全 I/O、嚴格拒絕重複鍵的單一 JSON 解碼器與 `INVARIANTS.md` 測試鎖定。
@@ -22,8 +22,8 @@
 - [PR #6: RFC-0001｜角色骨架與動畫格式（Humanoid / VRMA）](https://github.com/waterdolphinkiller/the-seed/pull/6)
 
 ## 最新提交紀錄
+- `165a114` (2026-12-20) chore(pages): auto-sync live telemetry, RFCs, llms.txt & sitemap [skip ci]
 - `a39f26b` (2026-12-20) feat(nexus): 資料驅動的轉換設定、簽章封包、可無損來回的跨世界角色交換 (#12)
 - `093be25` (2026-12-20) chore(pages): auto-sync live telemetry, RFCs, llms.txt & sitemap [skip ci]
 - `d034bf3` (2026-12-20) docs(pages): clarify read-only MCP flow and separate Phase 1 RFC-0003/0004 from Phase 2 WebRTC
 - `87672ad` (2026-12-20) chore(pages): auto-sync live telemetry, RFCs, llms.txt & sitemap [skip ci]
-- `5ebb72e` (2026-12-20) style(pages): scale ja hero h1 to eliminate single-character orphan wrap
